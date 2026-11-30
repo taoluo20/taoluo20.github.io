@@ -241,10 +241,6 @@
     return window.Photography.render(undefined, new URLSearchParams(location.search));
   }
 
-  function aboutPage() {
-    return `<section class="page-shell"><div class="page-intro">${eyebrow('THE PERSON BEHIND THE PIXELS')}<h1 class="page-heading">A little about me.</h1></div><div class="about-layout"><div class="about-image"><img src="${asset('forest.jpg')}" alt="Light in a forest — temporary image" /><span class="meta">A PLACE FOR A PORTRAIT, OR A PLACE THAT FEELS LIKE YOU.</span></div><div class="about-copy"><h2>Hi, I’m Tao.<br>I like making worlds.</h2><p>Visual effects, procedural art, and photography — different ways of looking a little closer.</p><p>This space will hold my story: the work I care about, the ideas I keep coming back to, and what I’m looking to create next.</p><div class="about-disciplines"><div class="discipline"><span>Visual effects</span><span class="meta">MOTION & SIMULATION</span></div><div class="discipline"><span>Procedural art</span><span class="meta">SYSTEMS & ENVIRONMENTS</span></div><div class="discipline"><span>Photography</span><span class="meta">LIGHT & OBSERVATION</span></div></div><a class="text-link" href="/contact/">LET’S MAKE SOMETHING ${arrow}</a><p class="about-note">First-look biography · more to come.</p></div></div></section>`;
-  }
-
   function blogCategory(value) {
     const category = String(value || data.blog?.defaultCategory || 'scad').toLowerCase();
     return category === 'personal' ? 'personal' : 'scad';
@@ -392,7 +388,7 @@
     const segments = routeUrl.pathname.split('/').filter(Boolean);
     const [section = '', id, entryId] = segments;
     const validPath = (!section || siteSections.has(section)) &&
-      (section === 'blog' ? segments.length <= 3 : section === 'demo' ? segments.length <= 2 && (!id || window.Showcase.category(id)) : section === 'vfx' ? segments.length <= 2 && (!id || getProject(id)) : section === 'photography' ? segments.length <= 2 && (!id || window.Photography.getPhoto(id)) : segments.length <= 1);
+      (section === 'about' ? segments.length === 1 || (segments.length === 2 && id === 'zh') : section === 'blog' ? segments.length <= 3 : section === 'demo' ? segments.length <= 2 && (!id || window.Showcase.category(id)) : section === 'vfx' ? segments.length <= 2 && (!id || getProject(id)) : section === 'photography' ? segments.length <= 2 && (!id || window.Photography.getPhoto(id)) : segments.length <= 1);
     main.classList.toggle('blog-main', section === 'blog');
     main.classList.toggle('vfx-main', section === 'vfx' && !id);
     main.classList.toggle('photography-main', section === 'photography');
@@ -414,6 +410,9 @@
       const category = vfxCategory(routeUrl.searchParams.get('category'));
       content = vfxPage(category);
       title = category === 'photogrammetry' ? 'Photogrammetry - VFX' : 'VFX';
+    } else if (section === 'about') {
+      content = window.AboutProfile.render(id);
+      title = id === 'zh' ? '关于我' : 'About me';
     } else if (data.release === 'wip' && section !== 'blog' && section !== 'photography' && section !== 'contact' && section !== 'vfx') {
       content = workInProgressPage(section);
       title = { demo: 'Demo', vfx: 'VFX', photography: 'Photography', about: 'About me', contact: 'Contact' }[section] || '';
@@ -439,7 +438,7 @@
         title = entry ? journalPostTitle(post, entry) : '';
       }
     } else {
-      const pages = { demo: demoPage, photography: photographyPage, about: aboutPage, blog: () => blogPage(blogCategory(routeUrl.searchParams.get('category'))), contact: contactPage };
+      const pages = { demo: demoPage, photography: photographyPage, blog: () => blogPage(blogCategory(routeUrl.searchParams.get('category'))), contact: contactPage };
       content = pages[section] ? pages[section]() : section ? null : homePage();
       title = { demo: 'Demo reel', vfx: 'VFX', photography: 'Photography', about: 'About me', blog: 'Blog', contact: 'Contact' }[section] || '';
     }

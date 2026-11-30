@@ -5,7 +5,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0a0a0b" />
-    <meta name="description" content="Tao Luo — visual effects, procedural art, and photography." />
+    <meta name="description" content="Meet Tao Luo, a Savannah-based FX and technical artist. Explore the SCAD capstone, virtual star trails and Houdini studies, or download a résumé." />
+    <link rel="alternate" hreflang="en" href="https://taoluo20.github.io/about/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://taoluo20.github.io/about/zh/" />
     <title>About me — Tao Luo</title>
     <link rel="icon" href="/assets/favicon.svg?v=20261027-gradient" type="image/svg+xml" />
     <link rel="preload" href="/assets/fonts/archivo-variable-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -38,7 +40,9 @@
     <script defer src="/vfx.js?v=20261129-substance-sampler"></script>
     <script defer src="/reel-data.js?v=20261116-gallery-reel"></script>
     <script defer src="/showcase.js?v=20261116-gallery-reel"></script>
-    <script defer src="/app.js?v=20261116-gallery-reel"></script>
+    <link rel="stylesheet" href="/assets/about/profile.css?v=20261130" />
+    <script defer src="/assets/about/profile.js?v=20261130"></script>
+    <script defer src="/app.js?v=20261130-about"></script>
   </head>
   <body>
     <svg class="accent-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><linearGradient id="site-accent-gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3154ff"/><stop offset=".38" stop-color="#8656ff"/><stop offset=".72" stop-color="#e679ec"/><stop offset="1" stop-color="#ffc0d2"/></linearGradient></defs></svg>
@@ -66,7 +70,29 @@
         </button>
       </div>
     </header>
-    <main id="main" tabindex="-1"></main>
+    <main id="main" tabindex="-1">
+      <article class="profile" lang="en">
+        <div class="profile-top"><span>About me</span><nav aria-label="Page language"><a href="/about/" lang="en" hreflang="en" aria-current="page">English</a><a href="/about/zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a></nav></div>
+        <div class="profile-hero">
+          <header class="profile-id">
+            <h1>Tao Luo<span class="profile-period" aria-hidden="true">.</span></h1>
+            <p class="profile-role">FX Artist / Technical Artist</p>
+            <p class="profile-bio">I study visual effects and technical animation at SCAD in Savannah. I work with procedural skies, particles, and volumes. When I take photographs, I like seeing how much movement the camera can hold in a single exposure. That question found its way into my star trails.</p>
+            <a class="profile-reel" href="/demo/vfx/"><span aria-hidden="true">▶</span>Watch my reel</a>
+            <div class="profile-downloads"><span>Download a résumé</span><a href="/assets/resumes/Tao_Luo_Resume_EN.pdf" download lang="en">English PDF</a><a href="/assets/resumes/Tao_Luo_Resume_ZH.pdf" download lang="zh-Hans">中文 PDF</a></div>
+          </header>
+          <figure class="profile-study">
+            <video class="profile-film" width="1920" height="1080" controls playsinline preload="metadata" poster="/assets/images/vfx/star-trails.webp" aria-label="Star Trails, ten-second render" src="/assets/videos/vfx/star-trails.mp4"><a href="/vfx/star-trails/">View Star Trails</a></video>
+            <figcaption><div class="profile-figuretitle"><a href="/vfx/star-trails/" aria-label="View Star Trails">AsterLoom</a><span>Star Trails</span></div><p>I set the star density in Houdini and let the trails grow in Unreal. This ten-second shot condenses an hour of virtual exposure against a fixed sky gradient.</p></figcaption>
+          </figure>
+        </div>
+        <section class="profile-production"><div><h2>Current production</h2><figure class="profile-orbit"><a href="/vfx/orbital-debris/"><img src="/assets/images/vfx/orbital-debris.webp" width="1920" height="804" alt="Satellites and debris above the sunlit clouds along Earth’s curved horizon" loading="lazy"><span>Watch Orbital Debris</span></a></figure></div><div><h3>VFX Capstone Short Film</h3><p class="profile-credit"><strong>Procedural Lead</strong><span>September 2026 – present</span></p><p>I work with the director and FX team on the film’s procedural shots. For Orbital Debris, I set up the motion of satellites and debris in Blender, then shaped Earth’s volumetric clouds with side lighting in Houdini and rendered the shot in Karma XPU. I’m also adapting a VEX night sky and testing a crystal explosion in Pyro.</p></div></section>
+        <section class="profile-work"><h2>Selected studies</h2><div class="profile-grid">
+          <article><a class="profile-image-link" href="/blog/magic-crystal-overload/post-002/" aria-label="Read the FX breakdown"><img src="/assets/images/blog/magic-crystal-overload/supernova-background-color/supernova-refined.jpg" width="960" height="540" alt="Blue and violet volume with a bright rim from the crystal explosion study." loading="lazy"></a><p class="profile-medium">Houdini · Pyro</p><h3>Magic Crystal Overload</h3><p>I adjusted density and emission on a cached simulation to give the burst a thin, bright rim while keeping its motion intact.</p><a class="profile-link" href="/blog/magic-crystal-overload/post-002/">Read the FX breakdown</a></article>
+          <article><a class="profile-image-link" href="/vfx/petal-dissolve/" aria-label="Watch the shot"><img src="/assets/images/vfx/petal-dissolve-david-extra-spin.webp" width="960" height="540" alt="A white bust of David with red petals breaking away into the air." loading="lazy"></a><p class="profile-medium">Houdini · Particles</p><h3>Petal Dissolve</h3><p>Openings spread across a bust of David as the wind carries red petals away. I used the wind direction to make the transition from marble to petals easy to follow.</p><a class="profile-link" href="/vfx/petal-dissolve/">Watch the shot</a></article>
+        </div></section>
+        <section class="profile-contact"><div><h2>Contact</h2><p>SCAD · BFA expected June 2027</p></div><address><a href="mailto:taoluo20.p@gmail.com">taoluo20.p@gmail.com</a><a href="tel:+19126925610">+1 (912) 692-5610</a></address><a class="profile-link" href="/photography/">Photography</a></section>
+      </article></main>
     <footer id="site-footer" class="site-footer"></footer>
     <dialog id="web-info-dialog" class="web-info-dialog" aria-labelledby="web-info-title">
       <button class="web-info-close" aria-label="Close web info"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
