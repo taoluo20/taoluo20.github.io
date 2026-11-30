@@ -2,10 +2,10 @@ window.PORTFOLIO.projects = [
   {
     id: 'orbital-debris', title: 'Orbital Debris', type: 'Space / Procedural',
     image: 'vfx/orbital-debris.webp', video: '/assets/videos/vfx/orbital-debris.mp4', preview: '/assets/videos/vfx/orbital-debris-preview.mp4',
-    width: 1920, height: 832, duration: 5, software: ['blender'], tags: ['Blender'],
+    width: 4096, height: 1716, duration: 5, software: ['houdini', 'blender'], tags: ['Houdini', 'Blender'],
     alt: 'Satellites and orbital debris above the blue curve of Earth.',
     summary: 'A drifting field of debris above Earth.',
-    description: 'An orbital scene built entirely in Blender, with satellites and drifting debris framed against the curved horizon of Earth.'
+    description: 'An orbital scene first built in Blender and rendered in Houdini with Karma XPU. Satellites and drifting debris pass over the curved horizon of Earth and its volumetric clouds.'
   },
   {
     id: 'star-trails', title: 'Star Trails', type: 'Procedural / Motion',
