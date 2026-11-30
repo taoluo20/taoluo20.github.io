@@ -42,7 +42,7 @@ window.PORTFOLIO.projects = [
   {
     id: 'bloody-night-at-the-wand-shop', title: 'Bloody Night at the Wand Shop', type: 'Virtual Production / Short Film',
     image: 'vfx/bloody-night-at-the-wand-shop.webp', video: '/assets/videos/vfx/bloody-night-at-the-wand-shop.mp4', preview: '/assets/videos/vfx/bloody-night-at-the-wand-shop-preview.mp4',
-    width: 1920, height: 1080, duration: 57, software: ['maya', 'unrealengine', 'painter', 'fab'], tags: ['Maya', 'Unreal Engine', 'Substance 3D Painter', 'Fab'],
+    width: 1920, height: 1080, duration: 57, software: ['maya', 'unrealengine', 'painter', 'sampler', 'fab'], tags: ['Maya', 'Unreal Engine', 'Substance 3D Painter', 'Substance 3D Sampler', 'Fab'],
     alt: 'A character standing in a dimly lit wand shop behind an open book.',
     summary: 'An unsettling night inside a wand shop.',
     description: 'A collaborative virtual-production short set inside a mysterious wand shop, made with Maya, Unreal Engine, and Substance 3D Painter, with assets from Fab.'

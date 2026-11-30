@@ -6,7 +6,8 @@
   const back = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>';
   const software = {
     blender: 'Blender', houdini: 'Houdini', karma: 'Karma Render', unrealengine: 'Unreal Engine',
-    maya: 'Autodesk Maya', arnold: 'Arnold', painter: 'Substance 3D Painter', fab: 'Fab', realityscan: 'RealityScan'
+    maya: 'Autodesk Maya', arnold: 'Arnold', painter: 'Substance 3D Painter', sampler: 'Substance 3D Sampler',
+    fab: 'Fab', realityscan: 'RealityScan'
   };
   const disposers = [];
   const duration = seconds => `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
