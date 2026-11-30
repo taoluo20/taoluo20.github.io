@@ -95,8 +95,8 @@
 }
 .journal-card:hover, .journal-card:focus-visible { border-color: transparent; transform: translateY(-4px); box-shadow: 0 12px 32px var(--journal-shadow); }
 .journal-card:hover::after, .journal-card:focus-visible::after { opacity: .5; }
-.journal-card-image { aspect-ratio: 1.6; overflow: hidden; border-bottom: 1px solid var(--journal-image-border); background: var(--journal-paper); }
-.journal-card-image img { width: 100%; height: 100%; object-fit: cover; }
+.journal-card-image { aspect-ratio: 16 / 9; border-bottom: 1px solid var(--journal-image-border); background: var(--soft); }
+.journal-card-image img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
 .journal-card-copy { padding: 20px 23px 25px; }
 .journal-card-meta { display: flex; justify-content: space-between; align-items: center; font-size: 8px; color: var(--journal-muted); }
 .journal-card-arrow { color: var(--dim); }

@@ -230,11 +230,866 @@ window.PORTFOLIO = {
   blog: { defaultCategory: 'scad' },
   posts: [
     {
+      "id": "orbital-debris",
+      "title": "Orbital Debris",
+      "category": "SCAD",
+      "image": "vfx/orbital-debris.webp",
+      "imageAlt": "Broken solar arrays and spacecraft above the sunlit limb of Earth in the final capstone shot.",
+      "excerpt": "My SCAD capstone shot at 420 km, from an orbital catalog and a Blender layout tool to procedural clouds, moving solar-panel reflections, and the final Karma render.",
+      "entries": [
+        {
+          "id": "post-001",
+          "number": 1,
+          "title": "Why I Put the Camera at 420 km",
+          "image": "blog/orbital-debris/catalog-orbits.webp",
+          "imageAlt": "Orbital paths from the November 7 catalog circling Earth.",
+          "excerpt": "Nov 7–9 · An active-satellite list left out the objects I wanted to film. I pulled the wider catalog, plotted its orbits, then tested two camera heights.",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "On November 7, the first question I had for my SCAD capstone shot was whether my satellite list included anything that had stopped working. I wanted an intact spacecraft, a piece of a solar array, and a broken ring to pass through the same frame. A list of active satellites gave me a place to look for the first silhouette. Where were the rocket bodies and fragments?"
+            },
+            {
+              "type": "heading",
+              "text": "What was actually in orbit?"
+            },
+            {
+              "type": "paragraph",
+              "text": "I gathered a November 7, 2026 UTC snapshot of cataloged objects listed in Earth orbit, including entries listed as docked. The workbook held 35,202 records. I also indexed 85 reference images so I could look up a shape by catalog number. I kept photographs, official illustrations, and images of related spacecraft labeled separately. That distinction became important when I started modeling QuikSCAT."
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "CelesTrak satellite catalog fields",
+                  "href": "https://celestrak.org/satcat/satcat-format.php"
+                },
+                {
+                  "text": " · "
+                },
+                {
+                  "text": "NASA Orbital Debris Program Office FAQ",
+                  "href": "https://orbitaldebris.jsc.nasa.gov/faq/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "By November 9 I had enough information to draw 34,866 distinct paths. Public orbital elements from CelesTrak or observer two-line element sets supplied 20,801 of them. For the other 14,065, I kept the recorded altitude range and inclination and used a repeatable orientation wherever the direction was missing. Fourteen docked entries shared a host track. Another 322 lacked enough information to draw a path."
+            },
+            {
+              "type": "mediaRow",
+              "items": [
+                {
+                  "type": "image",
+                  "image": "blog/orbital-debris/catalog-orbits.webp",
+                  "width": 812,
+                  "height": 602,
+                  "alt": "Numerous blue, violet, orange and red orbital paths surround a central globe.",
+                  "caption": "All drawable paths in my November catalog viewer. The overview compresses distant altitudes."
+                },
+                {
+                  "type": "image",
+                  "image": "blog/orbital-debris/catalog-debris.webp",
+                  "width": 812,
+                  "height": 602,
+                  "alt": "Red orbital paths remain around the globe after filtering by debris.",
+                  "caption": "Same camera and distance scale, with only the debris category enabled. Each line traces a path."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "CelesTrak orbital elements",
+                  "href": "https://celestrak.org/NORAD/documentation/gp-data-formats.php"
+                },
+                {
+                  "text": " · "
+                },
+                {
+                  "text": "Public observational TLE archive",
+                  "href": "https://www.mmccants.org/tles/"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "From the whole catalog to one camera"
+            },
+            {
+              "type": "paragraph",
+              "text": "I wanted a low Earth orbit (LEO) where the audience could recognize weather below the fragments and still see the curve of the planet. Looking back at the workbook, I counted entries whose cataloged perigee and apogee bracket each camera height. A path can cross that altitude anywhere around Earth. The count says nothing about which objects would be together in one view. Smaller pieces can also fall below the catalog’s detection limits."
+            },
+            {
+              "type": "table",
+              "caption": "November 7 Earth-orbit catalog. Height checks include rows with usable positive perigee and apogee.",
+              "headers": [
+                "Catalog group",
+                "All records",
+                "Cross 400 km",
+                "Cross 420 km"
+              ],
+              "rows": [
+                [
+                  "Payloads",
+                  "20,355",
+                  "127",
+                  "161"
+                ],
+                [
+                  "Rocket bodies",
+                  "2,304",
+                  "389",
+                  "404"
+                ],
+                [
+                  "Debris",
+                  "12,535",
+                  "341",
+                  "402"
+                ],
+                [
+                  "Unknown",
+                  "8",
+                  "0",
+                  "1"
+                ],
+                [
+                  "Total",
+                  "35,202",
+                  "857",
+                  "968"
+                ]
+              ]
+            },
+            {
+              "type": "mediaRow",
+              "items": [
+                {
+                  "type": "image",
+                  "image": "blog/orbital-debris/karman-100km.webp",
+                  "width": 960,
+                  "height": 540,
+                  "alt": "Early Blender altitude test with a shallow blue horizon and a bright reflection on the surface.",
+                  "caption": "100 km. First altitude test in Physical Atmosphere²."
+                },
+                {
+                  "type": "image",
+                  "image": "blog/orbital-debris/leo-400km.webp",
+                  "width": 960,
+                  "height": 540,
+                  "alt": "Second Blender altitude test showing more curvature and coastline below a blue rim.",
+                  "caption": "400 km. Raising the camera on the same Earth let me judge the curve."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The higher test gave me room for the curve of Earth, an approaching fragment, and open sky above it. I set the shot camera at 420 km with a 42 mm lens and one Blender unit per meter. I took eight representative low orbits into the Blender overview, five belonging to debris. From there I could start placing objects for the camera. The catalog established the setting. The density and spacing in the shot were my decisions."
+            }
+          ]
+        },
+        {
+          "id": "post-002",
+          "number": 2,
+          "title": "Putting an Orbit Inside the Camera Frame",
+          "image": "blog/orbital-debris/horizon-v003.webp",
+          "imageAlt": "Early widescreen Blender frame with broken rings and a placeholder satellite above a diagonal Earth horizon.",
+          "excerpt": "Nov 9 · A line around Earth gave me an orbit. A centerline, a spread tube, and a blue proxy let me compose the part the audience would see.",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "On November 9, I liked the rings, but I wanted them coming toward the lens. The biggest one needed to run out of frame while the far end still held small pieces. Zooming out to see an entire orbit made it almost impossible to judge either end of that composition."
+            },
+            {
+              "type": "heading",
+              "text": "Keep the rings, change the frame"
+            },
+            {
+              "type": "image",
+              "image": "blog/orbital-debris/ring-pass-v002.webp",
+              "width": 1440,
+              "height": 810,
+              "alt": "Metal hoops at different depths pass above Earth, with a large arc cropped by the right edge.",
+              "caption": "Blender v002. The cropped foreground hoop and the much smaller rings near the horizon gave me a direction of travel."
+            },
+            {
+              "type": "paragraph",
+              "text": "NASA’s DebriSat project gave me a reference for how varied spacecraft fragments can be. In v002 I had closed hoops, C-shaped breaks, twisted bands, and open double rings. I wanted to carry their size change across a wider frame. For v003 I chose a 2.31:1 crop, tilted the horizon, and pulled the far end of the band together. I left the satellite on the right as a placeholder. At that stage its job was to tell me how large the nearby fragments felt."
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "NASA DebriSat fragment research",
+                  "href": "https://orbitaldebris.jsc.nasa.gov/measurements/debrisat.html"
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "image": "blog/orbital-debris/horizon-v003.webp",
+              "width": 1700,
+              "height": 737,
+              "alt": "The horizon climbs to the right beneath a placeholder satellite, with rings receding along its edge.",
+              "caption": "Blender v003. I kept a copy of this arrangement before making the tracks freely editable."
+            },
+            {
+              "type": "heading",
+              "text": "Two kinds of track"
+            },
+            {
+              "type": "paragraph",
+              "text": "I added Orbit Lab controls to the Physical Atmosphere² sidebar. Earth Orbit let me set perigee, apogee, inclination, and node longitude for a full path around the planet. For v004 I asked for a Shot Arc that I could move, pitch, bend, and shorten while looking through the camera. If I pushed it out of frame, Place in Camera View brought it back."
+            },
+            {
+              "type": "image",
+              "image": "blog/orbital-debris/track-controls.webp",
+              "width": 1520,
+              "height": 610,
+              "alt": "Diagram showing an orbit around Earth and the separate centerline and spread tube of a camera-space arc.",
+              "caption": "The controls in v004–v006. The warm line shows the nominal path. The tube shows how far instances may sit on either side of it."
+            },
+            {
+              "type": "paragraph",
+              "text": "A centerline answered “where is the track?” I also needed to see how much space the pieces could occupy. I made the line and the wireframe tube independent switches. Selected Orbit isolated the track I was editing. All Enabled showed how the near, middle, and far tracks overlapped. Geometry Nodes instanced pieces from shared model collections, so editing a source ring updated its copies along the band."
+            },
+            {
+              "type": "heading",
+              "text": "The switch I needed while placing pieces"
+            },
+            {
+              "type": "paragraph",
+              "text": "By v006, drawing the textured planet and atmosphere on every adjustment was slowing me down. I could switch to Blue Proxy while moving debris, then check the same camera on Real Earth. I also kept Editable Tracks and V003 Composition as separate layout choices. That way I could try a different arc and still get back to the frame I liked. The curves and tubes stayed in the viewport."
+            },
+            {
+              "type": "image",
+              "image": "blog/orbital-debris/spin-previs.webp",
+              "width": 1536,
+              "height": 666,
+              "alt": "Orange and blue track centerlines and direction arrows stretch across the lightweight blue Earth proxy in a Blender Workbench frame.",
+              "caption": "The same guide controls in the later v011 motion preview. With the textured Earth switched out, I could read the lines and arrows through the camera."
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Physical Atmosphere² documentation",
+                  "href": "https://www.physicaladdons.com/physical-atmosphere/documentation/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "post-003",
+          "number": 3,
+          "title": "How Fast Should a Broken Ring Turn?",
+          "image": "blog/orbital-debris/spin-previs.webp",
+          "imageAlt": "Blender motion preview with a blue Earth proxy, guide lines, and spacecraft.",
+          "excerpt": "Nov 9 · I compared five-second passes, separating motion along a path from each object’s spin until the spacecraft and small fragments read at different speeds.",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Once I played the shot, I had a question the stills could never answer. Could I follow a broken ring long enough to recognize it before it turned edge-on? In the November 9 Blender passes I kept the starting composition fixed so I could compare motion on the timeline."
+            },
+            {
+              "type": "heading",
+              "text": "Play the guides first"
+            },
+            {
+              "type": "video",
+              "src": "/assets/videos/blog/orbital-debris/blender-v011-previs.mp4",
+              "poster": "blog/orbital-debris/spin-previs.webp",
+              "width": 1536,
+              "height": 666,
+              "title": "Blender v011 Workbench motion preview with blue Earth proxy and directional guides",
+              "caption": "Blender v011, Workbench. Follow a nearby ring, then replay and watch one of the distant pieces against the blue proxy."
+            },
+            {
+              "type": "paragraph",
+              "text": "The v007 layout used five Tripo spacecraft along with the generated fragments. I could switch spacecraft, medium debris, and fine debris on separately. In v008 each instance kept its offset from its track, moved along the path, and rotated about its own axis. Travel and Spin had separate controls. That let me slow a ring’s turn without shifting the moment it crossed the camera."
+            },
+            {
+              "type": "paragraph",
+              "text": "There was also a navigation problem. Trying to orbit a meter-scale piece with the viewport pivot at the center of Earth sent it straight out of sight. Focus Debris put the pivot on one instance. Follow Target kept it there as the timeline played. Return to Shot brought me back to the filming camera to see how that piece read at its actual screen size."
+            },
+            {
+              "type": "heading",
+              "text": "Two tests, then one choice for the satellites"
+            },
+            {
+              "type": "paragraph",
+              "text": "I kept the earlier movement as Original Drift. For the second v009 preset, Volume Weighted, I used each scaled mesh’s volume to vary the movement. Closed pieces had a mesh volume. For open pieces I used their bounds, with an estimated thickness for flat panels. This gave me a repeatable way to let large shapes drift differently from fine debris and still scrub back to the same frame."
+            },
+            {
+              "type": "paragraph",
+              "text": "In v010 and v011 I compared what happened when I changed the satellites separately. I liked the slower travel from the volume-based pass, roughly 0.24–0.27 m/s for the five spacecraft relative to the staged shot. But the satellites needed the turn from Original Drift for their highlights to move. In v011 I restored 2.8° per second of spin and left their travel alone. I set those rates for how the pieces would drift past a camera traveling with the group."
+            },
+            {
+              "type": "video",
+              "src": "/assets/videos/blog/orbital-debris/blender-v011-cycles.mp4",
+              "poster": "blog/orbital-debris/spin-cycles.webp",
+              "width": 2048,
+              "height": 888,
+              "title": "Blender v011 Cycles render of the original five-second motion study",
+              "caption": "The same 120-frame interval with Earth, materials, and lighting restored in Cycles. This is the early Blender cut."
+            },
+            {
+              "type": "paragraph",
+              "text": "The blue proxy made the direction easy to check. In the Cycles pass I could judge the point where a narrow piece disappeared against the bright clouds and caught light again over black sky. I kept that five-second, 24 fps timing when I moved the shot into Houdini."
+            }
+          ]
+        },
+        {
+          "id": "post-004",
+          "number": 4,
+          "title": "Building an Earth With Editable Clouds",
+          "image": "blog/orbital-debris/standalone-horizon.webp",
+          "imageAlt": "A 400 km test camera looks across clouds and a thin blue atmospheric rim in the standalone Blender Earth.",
+          "excerpt": "Nov 13–14 · Two astronaut photographs gave me different references for cloud scale and the limb. A separate cloud shell let me change the weather while keeping the camera fixed.",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "After the motion pass, I wanted to work on Earth by itself. At 420 km the far-cloud setting in the original atmosphere plug-in made the weather look flat. In the v003 shot I had turned off 2D Far Clouds and tried two native volumetric layers. Around November 13–14 I split my orbit controls into a standalone Blender add-on and built an Earth specifically for views from low orbit and farther out."
+            },
+            {
+              "type": "heading",
+              "text": "What detail should survive at 420 km?"
+            },
+            {
+              "type": "image",
+              "image": "blog/orbital-debris/daylight-clouds.webp",
+              "width": 1700,
+              "height": 1131,
+              "alt": "Astronaut photograph of bands and clusters of white clouds over the South Pacific with the Moon beyond the limb.",
+              "caption": "ISS036-E-036601. I used the daylight view for the sizes of cloud groups, the breaks between them, and the way distant patterns soften.",
+              "credit": "NASA, Expedition 36 crew",
+              "sourceUrl": "https://www.nasa.gov/image-article/earths-horizon-clouds-over-south-pacific-ocean/",
+              "sourceLabel": "Original reference"
+            },
+            {
+              "type": "paragraph",
+              "text": "In the South Pacific photograph I can follow whole streets of cloud, then lose the individual shapes as they approach the limb. That helped me decide what “detail” meant for this shot. As a scale check, a one-kilometer feature viewed almost straight down from 420 km spans about 0.14°. In my oblique camera view the distance to the clouds increases toward the horizon. I wanted the nearer groups and the ocean gaps to resolve first."
+            },
+            {
+              "type": "image",
+              "image": "blog/orbital-debris/sunrise-limb.webp",
+              "width": 1700,
+              "height": 1133,
+              "alt": "Sunrise seen edge-on from orbit, with a narrow blue band above the dark Earth.",
+              "caption": "ISS059-E-027932. NASA places this sunrise at 255 miles, about 410 km. I used it to study the atmospheric edge.",
+              "credit": "NASA, Expedition 59 crew",
+              "sourceUrl": "https://www.nasa.gov/image-article/suns-first-rays-peek-above-earths-limb/",
+              "sourceLabel": "Original reference"
+            },
+            {
+              "type": "paragraph",
+              "text": "The second photograph answered a different question. Looking nearly tangent to Earth puts a longer stretch of atmosphere along the line of sight. In the sunrise frame that gives the limb a thin, distinct edge and a glow that fades into space. I kept the daylight photograph beside it when judging the body of Earth. Sunrise supplies a lighting condition of its own."
+            },
+            {
+              "type": "heading",
+              "text": "Move the weather without moving the planet"
+            },
+            {
+              "type": "paragraph",
+              "text": "I built a 6,371 km reference sphere at one Blender unit per meter. NASA Blue Marble supplied surface color and NOAA ETOPO supplied relief data. In the standalone v1.1 study I placed an 8K global cloud composite on its own shell with opacity, normals, and shadows. The default shell height was 7 km. This was an editable layer assembled from observational imagery."
+            },
+            {
+              "type": "image",
+              "image": "blog/orbital-debris/cloud-controls.webp",
+              "width": 1320,
+              "height": 1435,
+              "alt": "Six comparisons at a fixed camera show changes to cloud coverage, opacity, longitude and local masks.",
+              "caption": "Standalone Earth Orbit v1.1. The control sheet uses a 400 km test camera and the default 7 km cloud shell. The debris-shot camera remained at 420 km."
+            },
+            {
+              "type": "paragraph",
+              "text": "Coverage changed where cloud appeared. Opacity changed how much surface I could see through it. For local openings I could set a center, radius, and feather, or paint a mask. That let me open water beneath a satellite and keep the far cloud band against the horizon in the same place."
+            },
+            {
+              "type": "image",
+              "image": "blog/orbital-debris/standalone-earth.webp",
+              "width": 1700,
+              "height": 737,
+              "alt": "The standalone Blender Earth and cloud shell rendered beneath the debris and the foreground spacecraft.",
+              "caption": "The v1.1 cloud shell back inside the 420 km debris shot. The global test and shot camera use the same Earth scale."
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "NASA Blue Marble imagery",
+                  "href": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/"
+                },
+                {
+                  "text": " · "
+                },
+                {
+                  "text": "NOAA ETOPO relief data",
+                  "href": "https://www.ncei.noaa.gov/products/etopo-global-relief-model"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "post-005",
+          "number": 5,
+          "title": "Three Spacecraft for Five Placements",
+          "image": "blog/orbital-debris/quikscat-bus.webp",
+          "imageAlt": "Blender study of the gold QuikSCAT body, silver panels, and dish assembly.",
+          "excerpt": "Nov 14–19 · The QuikSCAT dish looked convincing from the front and wrong from the side. Fixing its three supports gave me a way to judge the rest of the spacecraft library.",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "On November 14 I brought my basic QuikSCAT model back into Blender. The main box was too long, and the three rods I had placed on the dish were being read as surface detail. I had put those rods there to establish a relationship in space. The fastest way to see the problem was to turn the model sideways."
+            },
+            {
+              "type": "heading",
+              "text": "A triangle with depth"
+            },
+            {
+              "type": "mediaRow",
+              "items": [
+                {
+                  "type": "image",
+                  "image": "blog/orbital-debris/quikscat-nasa.webp",
+                  "width": 1310,
+                  "height": 1550,
+                  "alt": "NASA illustration of QuikSCAT showing its gold body, solar panels, and protruding dish assembly.",
+                  "caption": "The mission illustration filed under catalog number 25789. I used it for the proportions of the bus and the antenna assembly.",
+                  "credit": "NASA, QuikSCAT spacecraft illustration",
+                  "sourceUrl": "https://science.nasa.gov/multimedia/spacecraft-icons/",
+                  "sourceLabel": "Original reference"
+                },
+                {
+                  "type": "image",
+                  "image": "blog/orbital-debris/quikscat-side.webp",
+                  "width": 1550,
+                  "height": 1550,
+                  "alt": "Side view of the Blender QuikSCAT model showing tubular struts converging in front of its dish.",
+                  "caption": "My v005 side-view check. The common joint stands forward of the dish, with a clear gap behind it."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "I shortened the bus and returned to the three anchor points. Each tube needed to rise off the dish and meet the others at a common point in front of it. As long as the joint stayed near the dish rim, the structure looked flat from the side. With the depth established, I could put the collars and fasteners back where the tubes actually met. I treated these details as modeling choices. The reference was an illustration."
+            },
+            {
+              "type": "heading",
+              "text": "Three silhouettes to read against two backgrounds"
+            },
+            {
+              "type": "image",
+              "image": "blog/orbital-debris/spacecraft-library.webp",
+              "width": 1700,
+              "height": 623,
+              "alt": "Three Blender model proofs show a four-wing spacecraft, a one-sided wing, and the QuikSCAT assembly.",
+              "caption": "The November 19 Blender library. Left to right: the four-wing A, the single-wing B, and my existing QuikSCAT C."
+            },
+            {
+              "type": "paragraph",
+              "text": "I used earlier Tripo spacecraft as silhouette references for A and B. I rebuilt those two as native Blender meshes and materials with Python scripts written with Codex. A opens out in four directions. B has one long, three-section solar wing. C came from the QuikSCAT model I had already started. That gave me three shapes I could still tell apart with most of the surface detail hidden."
+            },
+            {
+              "type": "image",
+              "image": "blog/orbital-debris/library-in-shot.webp",
+              "width": 1700,
+              "height": 737,
+              "alt": "A Cycles still with the updated spacecraft library placed along the earlier debris band over Earth.",
+              "caption": "November 19 look-development still. The library update used the existing five placement transforms and the original 42 mm camera."
+            },
+            {
+              "type": "paragraph",
+              "text": "I kept the five placements and the debris coordinates fixed for this render. It let me compare the same wing against both backgrounds: first open space, then the bright part of Earth. The three-model library was a Blender still test. Later, in the Houdini shot, I went back to a different high-resolution source for the large foreground spacecraft."
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "See the foreground spacecraft comparison in post #007",
+                  "href": "/blog/orbital-debris/post-007/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "post-006",
+          "number": 6,
+          "title": "The Clouds Looked Too Close",
+          "image": "blog/orbital-debris/clouds-from-orbit.webp",
+          "imageAlt": "Close-up of the Houdini cloud field breaking into small groups above the ocean.",
+          "excerpt": "Nov 23–26 · I moved the near clouds into Houdini to get depth. The first pass made Earth look too close, so I changed the scale, the shadows, and how the cloud sheets broke apart.",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "On November 23 I was still seeing soft coastlines and cloud patterns in Blender. I upgraded the standalone Earth before touching the volume work. In the v1.3 comparison, the useful part for me is the coastline: once I could recognize a narrow strip of land through the haze, I had something the clouds could partly obscure."
+            },
+            {
+              "type": "image",
+              "image": "blog/orbital-debris/surface-resolution.webp",
+              "width": 1524,
+              "height": 970,
+              "alt": "Blender comparison grid of an orbital horizon and a closer view of Cape Canaveral, before and after the texture update.",
+              "caption": "Blender v1.2.2 on the left, v1.3 on the right. Top: the 400 km horizon study. Bottom: the separate 100 km Cape Canaveral close-up."
+            },
+            {
+              "type": "paragraph",
+              "text": "I assembled 43K global surface and cloud maps and filled gaps in the polar cloud imagery from the earlier 8K composite. Around Cape Canaveral I added a feathered Landsat patch for close-up tests. That let me inspect the shore at lower altitudes while keeping a consistent global surface for the 420 km shot."
+            },
+            {
+              "type": "heading",
+              "text": "The first Houdini volume overshot the mark"
+            },
+            {
+              "type": "paragraph",
+              "text": "On November 26 I moved the setup into Houdini because I wanted depth on the sunlit edges of the clouds. I kept the 43K Earth surface, the animation, and the camera. I used Cloud Billowy Noise to shape a VDB density field for the nearer Atlantic cloud band. Farther away, the cloud map carried the pattern toward the limb. I lit the result in Solaris and rendered it with Karma XPU."
+            },
+            {
+              "type": "image",
+              "image": "blog/orbital-debris/cloud-scale.webp",
+              "width": 1525,
+              "height": 467,
+              "alt": "Two renders from the same camera show broad, raised clouds giving way to a finer, thinner field over blue water.",
+              "caption": "420 km, same camera. Left: the first near-field volume. Right: smaller groups, a thinner layer, and weaker self-shadowing."
+            },
+            {
+              "type": "paragraph",
+              "text": "My first reaction to the left image was that I seemed to be flying just over the clouds. The big clumps and their deep self-shadows gave them too much apparent height. I stayed in the same camera, reduced the size and depth of the forms, and shortened the shadows. In the next pass a finer density grid let gaps survive between the small groups."
+            },
+            {
+              "type": "image",
+              "image": "blog/orbital-debris/cloud-grain.webp",
+              "width": 1069,
+              "height": 302,
+              "alt": "Matched crops show a soft cluster of clouds on the left and many smaller distinct groups on the right.",
+              "caption": "An intermediate density test used 460 m voxels for the foreground breakup. The dark gaps between adjacent groups are as important here as the bright tops."
+            },
+            {
+              "type": "heading",
+              "text": "The cloud sheet and its edges belonged to the same weather"
+            },
+            {
+              "type": "paragraph",
+              "text": "I then asked for broader sheets with grain visible on top. The first result still looked like two effects. The sheets seemed to sit on top of a separate sprinkle of small clouds. I used the same satellite coverage map to drive the sheet, its surface breakup, and the surrounding clusters. The sheet could thin out gradually, let the ocean through, and finish as scattered cloudlets."
+            },
+            {
+              "type": "image",
+              "image": "blog/orbital-debris/cloud-continuity.webp",
+              "width": 928,
+              "height": 790,
+              "alt": "Stacked close-ups show isolated large cloud sheets above and a continuous band breaking into small clusters below.",
+              "caption": "Top: sheets and fine clusters still read as separate passes. Bottom: both follow the same coverage field. Follow a band from its solid center out toward the sea."
+            },
+            {
+              "type": "paragraph",
+              "text": "Once the shapes belonged together, I refined the volume sampling again, from 380 m to 300 m in the later clarity test. That sharpened small gaps without having to make the whole cloud layer taller."
+            },
+            {
+              "type": "heading",
+              "text": "How the two scales fit together in v009"
+            },
+            {
+              "type": "paragraph",
+              "text": "The network below is from the later v009 shot. On the left I used the Atlantic weather map to lay in a shallow deck, then broke up its density with Cloud Billowy Noise. On the right I shaped and cached the smaller cells separately. That let me adjust how much of the broad deck showed underneath them. Both branches meet at the bottom, where Solaris picks up the cloud geometry for the shot."
+            },
+            {
+              "type": "image",
+              "image": "blog/orbital-debris/cloud-network-v009.webp",
+              "width": 1900,
+              "height": 1380,
+              "alt": "Houdini network showing the broad Atlantic deck on the left and the fine cells on the right. The two shading branches meet at OUT_CLOUD_DENSITY.",
+              "caption": "The cloud network in v009. Follow the left column for broad coverage and the right column for the gaps and smaller cloud tops.",
+              "size": "wide"
+            },
+            {
+              "type": "paragraph",
+              "text": "I added the broken tops in v008 and kept them in v009. In the close-up, the wire on the left carries the original voxel domain into the first input of Layer_Broken_Cloud_Tops. The second input reads the cached fine cells. I sampled that density with a small height and wind offset, then used a mask to lift patches along the existing bands. The gaps I had worked to open between the cells still show through."
+            },
+            {
+              "type": "image",
+              "image": "blog/orbital-debris/cloud-upper-cells-v009.webp",
+              "width": 1900,
+              "height": 1308,
+              "alt": "Close view of the fine-cell branch. One wire takes the voxel domain around the shaping and cache nodes to the upper-layer wrangle. A second wire enters from the cache.",
+              "caption": "The two inputs to Layer_Broken_Cloud_Tops. The side wire carries the grid, and the cache supplies the density sampled for the lifted patches.",
+              "size": "wide"
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "SideFX Cloud Billowy Noise",
+                  "href": "https://www.sidefx.com/docs/houdini/nodes/sop/cloudbillowynoise.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "post-007",
+          "number": 7,
+          "title": "One Sun, a Black Sky, and a Broken Solar Panel",
+          "image": "blog/orbital-debris/sunlit-spacecraft.webp",
+          "imageAlt": "Folds in the gold thermal insulation and dark covers catch different amounts of sunlight on a spacecraft.",
+          "excerpt": "Nov 26–27 · I used a daylight Hubble photograph to decide the exposure, then followed that same light across Earth, thermal blankets, and damaged solar cells.",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "When I first looked at the full Houdini frame, the satellite and Earth seemed to be lit on different sets. The earlier Blender cut had given me a silver sun-facing surface, a dark side, and a glint that moved when the object turned. On November 26–27 I went back to that frame and asked where the sun should be for everything in the shot."
+            },
+            {
+              "type": "heading",
+              "text": "Would the camera pick up stars?"
+            },
+            {
+              "type": "mediaRow",
+              "items": [
+                {
+                  "type": "image",
+                  "image": "blog/orbital-debris/hubble-daylight.webp",
+                  "width": 1280,
+                  "height": 943,
+                  "alt": "The sunlit silver Hubble Space Telescope against black sky above the bright Earth after release from Atlantis.",
+                  "caption": "Daylight reference. Hubble after release by the Atlantis crew in 2009. The silver body, Earth, and dark sky are visible together.",
+                  "credit": "NASA, STS-125",
+                  "sourceUrl": "https://science.nasa.gov/asset/hubble/hubbles-final-release-over-earth-2009/",
+                  "sourceLabel": "Original reference"
+                },
+                {
+                  "type": "image",
+                  "image": "blog/orbital-debris/orbital-night-exposure.webp",
+                  "width": 1700,
+                  "height": 1133,
+                  "alt": "Short star trails above a band of airglow and a broad cloud deck over the eastern Pacific.",
+                  "caption": "Nighttime reference. In ISS072-E-896652 a five-second exposure picked up short star trails above the eastern Pacific.",
+                  "credit": "NASA / Johnson Space Center, Expedition 72 crew",
+                  "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/nighttime-over-the-eastern-pacific-154648/",
+                  "sourceLabel": "Original reference"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "NASA’s Hubble release photograph gave me a close match for the exposure problem. The bright spacecraft and Earth read clearly, with dark space above them. An ISS long exposure shows how differently that sky can photograph when light is allowed to accumulate. In my render I wanted detail in the sunlit metal and white clouds. I left the star layer out. The moving pinpricks you can see when you replay the shot are reflections on pieces in the scene."
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "NASA Earth Observatory on daylight exposures and stars",
+                  "href": "https://science.nasa.gov/blogs/earth-matters/2011/09/28/where-are-the-stars/"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "Let the materials show where the light comes from"
+            },
+            {
+              "type": "paragraph",
+              "text": "I gave Earth, clouds, and spacecraft a shared direction for sunlight. I reduced the even blue fill on the debris and allowed a weaker, cooler reflection from Earth’s side. In MaterialX I separated photovoltaic cover glass, brushed metal, and insulation foil. On the silver bus I wanted a bright fold on the sun-facing top while the side stayed dark. On the gold blanket I wanted broader highlights that pinched into narrow lines at the seams."
+            },
+            {
+              "type": "image",
+              "image": "blog/orbital-debris/common-sun.webp",
+              "width": 1700,
+              "height": 783,
+              "alt": "Matching frames compare the change in light direction on Earth and the spacecraft, with two close-ups of the foreground bus.",
+              "caption": "Earlier lighting on the left, revised lighting on the right. I compared the lit cloud tops with the bright metal edges in the same frame."
+            },
+            {
+              "type": "mediaRow",
+              "items": [
+                {
+                  "type": "image",
+                  "image": "blog/orbital-debris/silver-blanket.webp",
+                  "width": 1514,
+                  "height": 505,
+                  "alt": "Before-and-after close-ups of a spacecraft bus with silver thermal insulation and a raised upper equipment bay.",
+                  "caption": "Silver bus. Raised geometry and blanket creases let the top and side respond differently."
+                },
+                {
+                  "type": "image",
+                  "image": "blog/orbital-debris/gold-blanket.webp",
+                  "width": 1700,
+                  "height": 624,
+                  "alt": "Close-ups of orange-gold spacecraft insulation, showing changed folds and fasteners along the edges.",
+                  "caption": "Gold blanket. I modeled the larger folds, seam relief, and local fasteners so the highlights moved across them."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "NASA/JPL footage of Europa Clipper’s thermal blankets",
+                  "href": "https://images.nasa.gov/details/JPL-20231206-CLIPPRf-0001-Spacecraft_Makers_Episode_03"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The broken solar panel needed a different treatment. I wanted the three unequal fingers of the Blender silhouette back. I stepped the breaks along cell boundaries, exposed the sandwich core at missing cells, and folded adjacent sections a few degrees along grid lines. Each glass cell stayed planar. That gave separate groups of cells a chance to catch the sun as the panel rolled."
+            },
+            {
+              "type": "image",
+              "image": "blog/orbital-debris/panel-fracture.webp",
+              "width": 946,
+              "height": 395,
+              "alt": "Before-and-after crops of a dark solar panel with three stepped fingers and a pale exposed core along its broken edge.",
+              "caption": "The earlier Houdini panel and the restored three-part silhouette. The changes to the broken edge also change its reflection when it turns."
+            },
+            {
+              "type": "heading",
+              "text": "Keep Earth visible through the weather"
+            },
+            {
+              "type": "paragraph",
+              "text": "I tested a 16:9 frame, went back to the slope and placement of the Blender horizon, and settled on 4096 × 1716. Across the open-Atlantic versions v002–v005, I opened more blue water, sharpened the inner atmospheric edge, and took some gray haze off the lit surface. I still wanted a faint gray coastline visible through the blue. That was enough to tell me what lay below the white band."
+            },
+            {
+              "type": "image",
+              "image": "blog/orbital-debris/atlantic-v005.webp",
+              "width": 1700,
+              "height": 558,
+              "alt": "Two Atlantic horizon renders with close-ups below, showing the faint coastline coming through the blue atmosphere.",
+              "caption": "Open Atlantic v004 and v005. The coastline is easiest to see in the lower crops."
+            },
+            {
+              "type": "paragraph",
+              "text": "For the right foreground satellite in v006 I returned to the original high-resolution Tripo model used in Blender. The rounded antenna and the wing angles were the parts of its silhouette I wanted back. I kept the orange-gold folded material and brought a cool grazing reflection onto the array. In v007 I refined the gold edging on the array hardware."
+            },
+            {
+              "type": "image",
+              "image": "blog/orbital-debris/hero-v006.webp",
+              "width": 1455,
+              "height": 413,
+              "alt": "Three crops compare the previous right-side hero, its earlier Blender appearance, and the rebuilt Houdini foreground model.",
+              "caption": "Left: previous Houdini hero. Middle: earlier Blender reference. Right: v006 with the rounded source silhouette restored."
+            }
+          ]
+        },
+        {
+          "id": "post-008",
+          "number": 8,
+          "title": "Why I Finished on v009",
+          "image": "blog/orbital-debris/frame-85-v009.webp",
+          "imageAlt": "Version 009 at frame 85, with a lit broken array, a blue atmospheric rim, and detailed clouds.",
+          "excerpt": "Nov 28–29 · A ring jumped in the farm render. Once its motion was fixed, I compared four versions of frame 85 and returned to the broad side light and wider blue limb.",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "On November 28 I watched the farm render in motion before deciding on the last lighting change. A ring that looked fine in a still turned into a blur between frames 1 and 2, then again between 32 and 33. That made it hard to judge the very thing I had spent time on in Blender: the outline of a rotating piece of hardware."
+            },
+            {
+              "type": "image",
+              "image": "blog/orbital-debris/ring-continuity.webp",
+              "width": 1368,
+              "height": 454,
+              "alt": "Two rows compare the ring at frames 1, 2, 32 and 33, blurry in the earlier render and clearly outlined after the repair.",
+              "caption": "The v007 farm check. Each column is the same frame before and after the rotation repair."
+            },
+            {
+              "type": "paragraph",
+              "text": "In Solaris I put corrected orientation samples for all 120 frames into a stronger USD layer on the debris PointInstancer. The base scene still supplied the positions, prototypes, and materials. Both the 4K and HD render entries could read the same correction. I checked the two problem frame pairs again before carrying that layer forward."
+            },
+            {
+              "type": "heading",
+              "text": "Watch the passing panel at frames 85 and 100"
+            },
+            {
+              "type": "paragraph",
+              "text": "For v008 I added a thin, broken upper layer to the cloud tops and bent the passing panel slightly farther along its grid. I tried turning the main sun about 26° to the side. At frame 85 one group of cells flashed. By frame 100 the highlight had moved to a different group. That change in the reflection was the reason I kept the larger side-light angle."
+            },
+            {
+              "type": "image",
+              "image": "blog/orbital-debris/panel-light.webp",
+              "width": 872,
+              "height": 678,
+              "alt": "Four crops of the passing solar array at frames 85 and 100, before and after the extra bend and side lighting.",
+              "caption": "Top: v007. Bottom: v008. Compare the two columns to see the highlight travel across the panel."
+            },
+            {
+              "type": "paragraph",
+              "text": "The blue edge of Earth still felt too narrow. In v009 I widened the visible outer glow by about a fifth, leaving the inner edge legible and keeping the same side light. That adjustment was to the look of the rendered limb. The Earth and camera stayed at their established scale."
+            },
+            {
+              "type": "image",
+              "image": "blog/orbital-debris/limb-v009.webp",
+              "width": 1276,
+              "height": 326,
+              "alt": "An identical horizon crop before and after the outer blue atmospheric band is widened.",
+              "caption": "Frame 85. Left: the v008 side light. Right: the wider v009 outer limb."
+            },
+            {
+              "type": "heading",
+              "text": "What I tried after v009"
+            },
+            {
+              "type": "image",
+              "image": "blog/orbital-debris/light-trials.webp",
+              "width": 1528,
+              "height": 618,
+              "alt": "Four matched crops of the lower-right clouds compare the v009 baseline, a warmer dimmer sun, a lower sun, and stronger cloud relief.",
+              "caption": "Frame 85 throughout. I used the lower-right clouds to compare the v009 baseline with the three v010 alternatives."
+            },
+            {
+              "type": "paragraph",
+              "text": "I asked for A with a slightly warmer sun and about 10% less intensity. For B I turned the sun another 18° toward a lower side-light position. C kept the baseline lighting and strengthened the large and small cloud forms. B gave me darker cloud bases but also darkened more of Earth. That made me curious about an angle halfway to B. I tested that in v011, then pushed the C relief farther in v012."
+            },
+            {
+              "type": "paragraph",
+              "text": "I set up two v013 scenes to combine the middle sun angle with the two cloud treatments. I paused that render review. When I returned to choose the farm version, I picked v009. Looking at its frame 85, I can already see the lower-right cloud shadows, the staggered reflections on the panel, and a continuous blue edge. I liked the balance of those three details in the same frame."
+            },
+            {
+              "type": "heading",
+              "text": "The farm render"
+            },
+            {
+              "type": "paragraph",
+              "text": "My farm could only select a USD entry from the package root. I placed the 4K and HD entry files and their shared look layer there, alongside the base scene. Both used the same animation, rotation repair, textures, and VDB clouds. I rendered the selected v009 at 4096 × 1716, 24 fps, and checked all 120 frames, including the two ring transitions."
+            },
+            {
+              "type": "video",
+              "src": "/assets/videos/vfx/orbital-debris.mp4",
+              "poster": "vfx/orbital-debris.webp",
+              "width": 4096,
+              "height": 1716,
+              "title": "Orbital Debris, final five-second v009 capstone shot",
+              "caption": "Final Houdini and Karma XPU render. Five seconds, 2.39:1, 24 fps."
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Open the finished shot in the VFX portfolio",
+                  "href": "/vfx/orbital-debris/"
+                },
+                {
+                  "text": " · "
+                },
+                {
+                  "text": "SideFX on USD in Solaris",
+                  "href": "https://www.sidefx.com/docs/houdini/solaris/usd.html"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       id: 'magic-crystal-overload',
       title: 'Magic Crystal Overload',
       category: 'SCAD',
-      image: 'blog/magic-crystal-overload/post-001/nasa-supernova-still.jpg',
-      imageAlt: 'A blue and violet supernova cloud expanding against dark space.',
+      image: 'blog/magic-crystal-overload/supernova-background-color/crystal-overload-submission-cover.webp',
+      imageAlt: 'Cyan folds curl around a bright pink core in a blue cloud against a field of stars.',
       excerpt: 'A project journal exploring a magical crystal explosion, Pyro, volume, light, and timing.',
       // Display numbers follow the journal sequence; article URLs retain their existing IDs.
       entries: [
@@ -2380,8 +3235,8 @@ window.PORTFOLIO = {
           "number": 9,
           "title": "Supernova: Current Final and Houdini Workflow",
           "publishedAt": "2026-11-15",
-          "image": "blog/magic-crystal-overload/supernova-background-color/final-3-1s.jpg",
-          "imageAlt": "The current final supernova with cyan folded highlights, a pink core and purple detail against the star background.",
+          "image": "blog/magic-crystal-overload/supernova-background-color/crystal-overload-submission-cover.webp",
+          "imageAlt": "Cyan folds curl around a bright pink core in a blue cloud against a field of stars.",
           "excerpt": "The current final shot, followed by the changes in structure, motion and timing and an overview of the Houdini construction.",
           "blocks": [
             {
@@ -2526,6 +3381,19 @@ window.PORTFOLIO = {
                   "text": ", NASA’s Goddard Space Flight Center Conceptual Image Lab; animation by Jonathan North."
                 }
               ]
+            },
+            {
+              "type": "heading",
+              "text": "The final delivery"
+            },
+            {
+              "type": "image",
+              "image": "blog/magic-crystal-overload/supernova-background-color/crystal-overload-submission-4k.jpg",
+              "width": 3840,
+              "height": 2160,
+              "alt": "Cyan folds curl around a bright pink core in a blue cloud against a field of stars.",
+              "caption": "The 4K still I delivered with the final film on November 16. The cyan rim has opened enough to see the pink core, and the stars are still visible around the outer folds.",
+              "size": "wide"
             }
           ]
         }
