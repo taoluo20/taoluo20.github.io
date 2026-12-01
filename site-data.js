@@ -1167,7 +1167,24 @@ window.PORTFOLIO = {
             },
             {
               "type": "paragraph",
-              "text": "The wind sets the path of the particle. A POP Spin farther down the network turns the petal on that path. As a petal turns edge-on it narrows to a red line, then flashes broadside again. That variation kept individual petals visible even where the plume bunched together."
+              "text": "A gust bends the path of the whole stream. I wanted the petals inside it to turn at different moments. At birth I used each source ID to seed a starting orientation (a quaternion), a unit spin axis and a speed between 120 and 360 degrees per second. Using the ID kept those choices consistent when I replayed the simulation."
+            },
+            {
+              "type": "code",
+              "label": "Houdini · VEXpression on the petal POP Spin",
+              "code": "axis = v@spin_axis;\nspinspeed *= f@spin_speed;"
+            },
+            {
+              "type": "paragraph",
+              "text": "The POP Source inherits those attributes. After POP Wind changes the velocity, POP Spin sets the particle’s angular velocity, w. The solver advances its orientation, orient, and the USD point instancer uses that quaternion to turn the petal mesh. One petal can flash broadside while its neighbor is still a thin red line, even as both travel in the same gust."
+            },
+            {
+              "type": "image",
+              "image": "blog/petal-dissolve/petal-turn.webp",
+              "width": 1600,
+              "height": 707,
+              "alt": "Three views of one red petal turning from a narrow edge to its broad face.",
+              "caption": "One petal from the final cache, shown at frames 47, 58 and 68 from left to right. I placed the three poses side by side and held opacity at one so the silhouette shows only the rotation."
             },
             {
               "type": "paragraph",
@@ -1239,7 +1256,36 @@ window.PORTFOLIO = {
             },
             {
               "type": "paragraph",
-              "text": "For each surface point, I compared the arrival times from all the origins and kept the earliest. When two openings met, they could share an edge. I used the resulting order to spread the release over the shot so that the face still had a silhouette halfway through."
+              "text": "At every surface point I kept the earliest arrival from the 36 origins. Raw travel time would let a fast front release a large patch all at once, so I sorted the points by arrival and blended 90% of that rank with 10% of the normalized time. A soft weight over the front of the face delayed some points around the features. This gave me a release frame for every point on the cast."
+            },
+            {
+              "type": "heading",
+              "text": "Reading the release mask on David"
+            },
+            {
+              "type": "mediaRow",
+              "items": [
+                {
+                  "type": "image",
+                  "image": "blog/petal-dissolve/release-time.webp",
+                  "width": 720,
+                  "height": 818,
+                  "alt": "Release-time heatmap on the intact David head with a blue-to-yellow frame scale from 15 to 75.",
+                  "caption": "The cached arrival field from this study. Blue points release first, green follows and yellow holds longest. The brow and neck contain some of the last patches."
+                },
+                {
+                  "type": "image",
+                  "image": "blog/petal-dissolve/release-at-43.webp",
+                  "width": 720,
+                  "height": 818,
+                  "alt": "Frame 43 mask on the same head. Teal marks released surface and ivory marks plaster still present.",
+                  "caption": "The same field at frame 43. Teal marks surface whose release time has passed. Ivory still belongs to the cast. Both views use the shot camera and the intact mesh."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The shell reads arrival as a clipping value. At frame 43 the cut follows the contour where arrival equals 43. For emission I use a one-frame window. A source fires when its arrival falls after the previous frame and at or before the current one. The petal therefore leaves the edge just as the plaster opens, and the same source does not fire again on the next frame."
             },
             {
               "type": "image",
@@ -1347,6 +1393,46 @@ window.PORTFOLIO = {
             },
             {
               "type": "heading",
+              "text": "Two bright petals for every dark one"
+            },
+            {
+              "type": "image",
+              "image": "blog/petal-dissolve/two-to-one.webp",
+              "width": 1600,
+              "height": 707,
+              "alt": "Two original red petals and one darker red petal side by side in the same pose and light.",
+              "caption": "The two red prototypes under the same light. I posed all three copies alike here so the color difference is visible without a turn or a shadow changing it."
+            },
+            {
+              "type": "paragraph",
+              "text": "When the plume crossed the pale cheek, I wanted to see the individual turns even where several petals overlapped. I kept the shape and shader the same and made a darker copy of the original petal, multiplying both its blade and stem color ramps by 0.5. The original red carries most of the stream. The dark accents give the eye another petal to follow."
+            },
+            {
+              "type": "paragraph",
+              "text": "The final shot contains 18,720 original-red petals and 9,360 dark-red ones. I assigned the dark prototype to particle IDs divisible by three and the bright prototype to the other two. That gives an exact 2:1 ratio across the 28,080 emitted petals. Each keeps its tone from birth to death, including when it rotates away from the light."
+            },
+            {
+              "type": "heading",
+              "text": "Wiping each petal away in the wind"
+            },
+            {
+              "type": "paragraph",
+              "text": "The cast’s mask tells a petal when to leave. Once it is airborne I use a second mask to wear it away from one side. For the last second of its life, I take the wind direction (1, 0.3, 0) in world space and rotate it back into the petal’s local space with its inverse orientation. I project the mesh’s rest positions onto that axis and normalize the range from zero to one. As the petal tumbles, the wipe keeps traveling in the wind direction."
+            },
+            {
+              "type": "image",
+              "image": "blog/petal-dissolve/petal-opacity.webp",
+              "width": 1600,
+              "height": 840,
+              "alt": "Opacity heatmaps for the same rotating petal at frames 47, 58 and 68. Yellow areas remain opaque and blue areas are transparent.",
+              "caption": "Particle 1688 from the final shot, using its cached orientation, fade direction and age at each frame. Yellow survives in the render, blue disappears and the green band is the soft edge. By frame 68 only a sliver on the right still contributes."
+            },
+            {
+              "type": "paragraph",
+              "text": "In MaterialX I slide a smoothstep threshold along that projected coordinate. The transition is 0.16 of the petal’s projected width, and the threshold travels to 1.16 so the last tip clears completely. Lifetimes range from 0.8 to 2.1 seconds. A petal that lives less than a second uses its whole life for the wipe."
+            },
+            {
+              "type": "heading",
               "text": "Letting the plume clear"
             },
             {
@@ -1359,7 +1445,7 @@ window.PORTFOLIO = {
             },
             {
               "type": "paragraph",
-              "text": "I tried a longer cut to give the wind time to turn, then settled on six seconds. Individual petals live between 0.8 and 2.1 seconds, so a few keep drifting after the body is gone. I mixed one darker petal with every two original red ones. A directional opacity fade in MaterialX breaks up each petal near the end of its life."
+              "text": "I tried a longer cut to give the wind more time to turn, then settled on six seconds. The last petals drift past the face and disappear one edge at a time. That leaves a short stretch of empty studio at the end of the shot."
             },
             {
               "type": "image",
