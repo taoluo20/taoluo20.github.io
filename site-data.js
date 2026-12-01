@@ -303,6 +303,10 @@ window.PORTFOLIO = {
               ]
             },
             {
+              "type": "paragraph",
+              "text": "The dome radius only sets the scale of the Houdini preview. What I needed to keep was the angle between any two stars. With the observer at the center, doubling the radius leaves both stars in the same places on screen. That let me choose the camera framing separately from the scale of the point cloud."
+            },
+            {
               "type": "heading",
               "text": "What the still concealed"
             },
@@ -338,7 +342,7 @@ window.PORTFOLIO = {
             },
             {
               "type": "paragraph",
-              "text": "In my photographic references, a few stars stood out, but the space around them was full of very fine light. My first render had too many separate, equally legible dots. I had tried adding procedural populations with galpy while exploring fictional skies. For this shot I wanted to pick stars by how bright they appeared from the observer, so I built an editable point field from catalog records."
+              "text": "In my photographic references, a few stars stood out, but the space around them was full of very fine light. My first render had too many separate, equally legible dots. In my fictional-sky tests I used galpy to evolve a synthetic population in a disk, bulge and halo. That gave me the shape of a galaxy. For this shot I wanted to pick stars by how bright they appeared from the observer, so I built an editable point field from catalog records."
             },
             {
               "type": "paragraph",
@@ -372,6 +376,10 @@ window.PORTFOLIO = {
               "caption": "The source switch let me compare the older sky models with the editable catalog. I used the catalog branch on the right for this shot."
             },
             {
+              "type": "paragraph",
+              "text": "Each catalog gives a position at a reference year. Before I put a point on the dome, I advanced its direction to 2016 using the two proper-motion components where available. I applied the small angular displacement along the local east and north tangents, then normalized the result. That step aligns the records in time. The rotation visible over the ten-second shot comes from the observer turning with Earth."
+            },
+            {
               "type": "heading",
               "text": "Counting stars and sizing them"
             },
@@ -399,6 +407,10 @@ window.PORTFOLIO = {
             {
               "type": "paragraph",
               "text": "I compared the selections against black. At six, I could trace individual lines but large areas felt empty. At nine, the finer tracks joined up visually and the brighter ones still stood apart. I treated the cutoff as a visual choice because Hipparcos V, Tycho’s estimated V and Gaia G measure light in different bands."
+            },
+            {
+              "type": "paragraph",
+              "text": "I converted magnitude to relative flux with 10^(−0.4m). In the same band, a magnitude-one star carries a hundred times the light of a magnitude-six star. I kept that value separate from color and from the diameter of the mark. The contrast control let me bring the faint population forward while retaining the measured magnitudes on the points."
             },
             {
               "type": "image",
@@ -436,6 +448,10 @@ window.PORTFOLIO = {
             {
               "type": "paragraph",
               "text": "Increasing the diameter fattened every track I already had. Raising the magnitude limit added tracks in the gaps. Keeping those controls separate let me build up a fine background without thickening the brightest lines. For color I used B−V for the Hipparcos and Tycho stars and the relative blue, broad and red band fluxes for Gaia. Those gave me starting colors. A white-mix control let me pull back their saturation while keeping a few warm and cool tracks distinct."
+            },
+            {
+              "type": "paragraph",
+              "text": "To bake a point smaller than a pixel, I integrated a Gaussian over the pixels it touched. For bright stars I put some of that light into a wider halo. Near either pole, longitude lines bunch together, so the footprint needs more columns in the flat image to cover the same angle on the dome. I widened the kernel horizontally there and wrapped its taps across the panorama seam."
             },
             {
               "type": "paragraph",
@@ -492,7 +508,7 @@ window.PORTFOLIO = {
             },
             {
               "type": "heading",
-              "text": "What crosses between applications"
+              "text": "Writing a direction into the EXR"
             },
             {
               "type": "image",
@@ -512,7 +528,53 @@ window.PORTFOLIO = {
             },
             {
               "type": "paragraph",
-              "text": "I baked the points into a linear EXR using their direction, emission and angular diameter. Longitude wraps around the left and right edges, so a star on that seam has to continue on the opposite side. I sent the Galactic coordinate frame and latitude–longitude projection along with the texture. In Unreal I used the observer’s latitude and sidereal angle to put the camera ray into equatorial coordinates, then transformed it into the Galactic frame of the EXR. That put the rotation pole in the right place in the camera view."
+              "text": "The catalog gives right ascension α and declination δ. In Houdini I put celestial north on +Y, so the unit direction is (cos δ cos α, sin δ, cos δ sin α). For the published sky I reordered that vector into standard equatorial XYZ, applied the equatorial-to-Galactic rotation matrix, then put Galactic north back on Houdini’s +Y. That last direction is what I wrote to the panorama."
+            },
+            {
+              "type": "code",
+              "label": "Canonical LatLong · Houdini bake and Unreal lookup in normalized image coordinates",
+              "code": "// Houdini: h is a Galactic direction, Y up.\nU = frac(0.5 + atan2(h.z, h.x) / (2*pi))\nV = 0.5 - asin(h.y) / pi\n\n// Unreal: g is the same direction in XYZ, Z up.\nU = frac(0.5 + atan2(g.y, g.x) / (2*pi))\nV = acos(clamp(g.z, -1, 1)) / pi"
+            },
+            {
+              "type": "paragraph",
+              "text": "V here is measured down from the top of the EXR. Galactic longitude zero lands halfway across the image. The two edges meet at ±180°, and Galactic north is at the top. On export I added the half-turn to U and inverted Houdini’s upward V when writing the rows. In Unreal I used Canonical LatLong, zero longitude offset and both flip switches off."
+            },
+            {
+              "type": "heading",
+              "text": "Finding Polaris in the first frame"
+            },
+            {
+              "type": "paragraph",
+              "text": "Unreal starts at the other end. I negate CameraVectorWS to get the ray from the camera into the sky. In my level +X is north, +Y east and +Z up. The material uses observer latitude and sidereal angle to turn that ray into equatorial XYZ, then applies the same Galactic rotation as Houdini. The two UV expressions above now address the same texel. Changing the camera framing changes which rays I see. Changing the observer latitude moves the celestial pole relative to the horizon."
+            },
+            {
+              "type": "mediaRow",
+              "items": [
+                {
+                  "type": "image",
+                  "image": "blog/star-trails/polaris-atlas.webp",
+                  "width": 440,
+                  "height": 292,
+                  "alt": "A magnified patch of the Galactic star atlas with Polaris at its center.",
+                  "caption": "Houdini EXR. Polaris (HIP 11767) falls at UV (0.84245, 0.35299), or column 3450, row 722 in the 4096 × 2048 bake, counting from zero. The crop is enlarged 2×."
+                },
+                {
+                  "type": "image",
+                  "image": "blog/star-trails/polaris-camera.webp",
+                  "width": 440,
+                  "height": 292,
+                  "alt": "The bright point at the center of a crop from the opening Unreal frame is Polaris.",
+                  "caption": "Unreal opening frame. With latitude 35° N and a north-facing camera pitched up 40°, the same star projects near (1934, 1208) in the 3840 × 2160 frame. Both crops are centered on the predicted position."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Polaris gave me a way to catch a flipped axis that a pretty star field could hide. I followed its Hipparcos record through the bake and independently projected it through the shot camera. The star’s core peaks at the predicted EXR pixel. In the opening render the brightest pixel in its core is two pixels left and one up from the prediction. The pole sits five degrees below the lens axis, just where the short inner arcs gather."
+            },
+            {
+              "type": "heading",
+              "text": "Keeping the horizon still"
             },
             {
               "type": "image",
@@ -525,7 +587,7 @@ window.PORTFOLIO = {
             },
             {
               "type": "paragraph",
-              "text": "I left the horizon out of the star texture. The observer’s latitude and viewing direction belong to the shot in Unreal. I also kept the local sky gradient separate. With the star texture rotating and the gradient sampled in the camera’s local sky, the base of the frame stays lighter throughout the exposure. That gave me a fixed visual reference even with no landscape in view."
+              "text": "The publish manifest names four linear textures for the editor to import. They carry catalog stars, broad celestial diffuse light, deep-sky detail and the local gradient. The first three share the celestial lookup. For the gradient I sample the original north/east/up ray once, outside the trail loop. The horizon keeps its height and color even as the stars turn through a full exposure."
             },
             {
               "type": "image",
@@ -574,6 +636,93 @@ window.PORTFOLIO = {
                   "text": ". I sampled its diffuse light in celestial coordinates, so it turned with the stars, while the local gradient stayed tied to the horizon. I kept it on a separate input so I could judge the star spacing against a plain sky again. Diffuse map by Ernie Wright, NASA/Goddard SVS, using ESA/Gaia/DPAC data."
                 }
               ]
+            },
+            {
+              "type": "heading",
+              "text": "The Unreal control panel"
+            },
+            {
+              "type": "paragraph",
+              "text": "I built a floating editor panel so I could sync a Houdini sky, point the camera and play the exposure from the same window. The Python bridge reads the completed publish manifest, imports the four textures, and assigns them to the dome material. I kept the editable stars in Houdini. After sync, I could change the observer, the shutter or the camera in Unreal without rebaking the sky."
+            },
+            {
+              "type": "image",
+              "image": "blog/star-trails/ue-panel-sky.webp",
+              "width": 1134,
+              "height": 1036,
+              "alt": "Complete Aster Startrail editor panel with Sky & Rotation selected, six tabs, playback, render and preset buttons, and status line.",
+              "caption": "The complete Aster Startrail panel, reopened with the final shot preset. Sky & Rotation shows the Galactic source, Canonical LatLong mapping, observer latitude and sidereal time."
+            },
+            {
+              "type": "table",
+              "caption": "Select a tab name to open its full-size screenshot from the final shot preset.",
+              "headers": [
+                "Panel tab",
+                "Controls",
+                "How I used it"
+              ],
+              "rows": [
+                [
+                  [
+                    {
+                      "text": "Sky & Rotation",
+                      "href": "/assets/images/blog/star-trails/ue-panel-sky.webp"
+                    }
+                  ],
+                  "Source frame and projection",
+                  "Set the observer to 35° N and the starting sidereal angle to 18 hours at longitude zero."
+                ],
+                [
+                  [
+                    {
+                      "text": "Exposure & Trails",
+                      "href": "/assets/images/blog/star-trails/ue-panel-shutter.webp"
+                    }
+                  ],
+                  "Virtual shutter and sample count",
+                  "Set the length and continuity of the arcs, then judge star gain, saturation, bloom and camera exposure."
+                ],
+                [
+                  [
+                    {
+                      "text": "Background",
+                      "href": "/assets/images/blog/star-trails/ue-panel-background.webp"
+                    }
+                  ],
+                  "Publish manifest and diffuse layer",
+                  "Sync the Houdini bake and switch the broad celestial background on for the Milky Way comparison."
+                ],
+                [
+                  [
+                    {
+                      "text": "Camera",
+                      "href": "/assets/images/blog/star-trails/ue-panel-camera.webp"
+                    }
+                  ],
+                  "Aim, lens and viewport matching",
+                  "Aim at a pole or match a viewport direction, then set the field of view for the shot."
+                ],
+                [
+                  [
+                    {
+                      "text": "MRQ Output",
+                      "href": "/assets/images/blog/star-trails/ue-panel-output.webp"
+                    }
+                  ],
+                  "Resolution, frame rate and output",
+                  "Check a 512 × 288 test, then render a PNG or EXR sequence at the chosen delivery size."
+                ],
+                [
+                  [
+                    {
+                      "text": "Layer / Tail Controls",
+                      "href": "/assets/images/blog/star-trails/ue-panel-layers.webp"
+                    }
+                  ],
+                  "Head, tail, deep and local gains",
+                  "Keep the local gradient, switch off deep detail and adjust how quickly old samples fade."
+                ]
+              ]
             }
           ]
         },
@@ -599,7 +748,7 @@ window.PORTFOLIO = {
             },
             {
               "type": "heading",
-              "text": "Keeping the first sample in place"
+              "text": "Keeping the opening end of the trail in place"
             },
             {
               "type": "paragraph",
@@ -636,12 +785,12 @@ window.PORTFOLIO = {
             },
             {
               "type": "code",
-              "label": "Unreal material · sample angle inside the shutter",
-              "code": "float fraction = count == 1 ? 0.0 : (float)i/(count-1);\nfloat a = a0 - fraction*arc;"
+              "label": "Unreal material · sampling backward from the current head",
+              "code": "float f = count == 1 ? 0 : (float)i / (count - 1);\nfloat a = radians(Angle) - DirectionSign * f * arc;\n// Sample the star map at this angle.\nsum += star * pow(max(1 - f, 0), TailPower);"
             },
             {
               "type": "paragraph",
-              "text": "Here a0 is the current sky angle in radians. At fraction zero, the shader samples the head of the trail. At one, it subtracts the whole arc and reaches the opening angle. I sampled the star texture between those positions, weighted the older light down, and added a little extra light to the head so the direction stayed legible."
+              "text": "At f = 0 the shader samples the current star. At f = 1 it reaches the angle where the shutter opened. DirectionSign changes with the reverse-rotation switch, so reversing the shot still puts the tail behind its head. With zero exposure the shader takes a single sample. As the arc grows, the older samples fade with a power of 1.1. I added 0.35 of the head sample back in so I could see which end was moving."
             },
             {
               "type": "image",
@@ -665,7 +814,15 @@ window.PORTFOLIO = {
             },
             {
               "type": "paragraph",
-              "text": "Virtual minutes controlled how far back through the rotation the material looked. Gain controlled how bright those samples appeared. I left camera motion blur off in Movie Render Queue. The curves were already in the material, and I wanted to judge their heads and tails directly."
+              "text": "I averaged the weighted star samples, then multiplied that average by the arc in degrees, with a minimum gain of one. This kept the thin tracks readable as the exposure spread their light over a longer path. I left camera compensation at 0 EV and motion blur off so I could judge that adjustment directly."
+            },
+            {
+              "type": "heading",
+              "text": "When a line breaks into dots"
+            },
+            {
+              "type": "paragraph",
+              "text": "A one-hour exposure covers 15.041° of sky rotation. With 256 samples the step is about 0.059°. At 1,024 it falls to 0.0147°. A star near the celestial equator travels the widest arc, so that is where I look for gaps between samples. Close to the pole the same rotation sweeps a much shorter track. The shader controls the spacing along a trail. Movie Render Queue’s spatial anti-aliasing samples the output pixel, so I set those two counts separately."
             }
           ]
         },
@@ -758,6 +915,35 @@ window.PORTFOLIO = {
             {
               "type": "paragraph",
               "text": "I used the 130,441-star selection and kept the local gradient. The optional galaxy layer is off in this shot. That quiet blue underneath the stars was enough to hold the frame together as the brighter arcs grew."
+            },
+            {
+              "type": "heading",
+              "text": "Reaching one hour on frame 239"
+            },
+            {
+              "type": "paragraph",
+              "text": "At 24 fps the take contains 240 frames, numbered 0 through 239. The last frame is at 239/24 seconds. I keyed both sky angle and virtual exposure to reach their endpoints there. That puts the full hour on the last image the audience actually sees. The stars sweep 15.041° while the camera stays locked at 110° horizontal field of view."
+            },
+            {
+              "type": "mediaRow",
+              "items": [
+                {
+                  "type": "image",
+                  "image": "blog/star-trails/ue-panel-camera.webp",
+                  "width": 1134,
+                  "height": 1036,
+                  "alt": "Complete camera tab for the final shot with azimuth zero, elevation forty degrees and field of view 110 degrees.",
+                  "caption": "Camera. North-facing, pitched 40° above the horizon. I kept physical camera exposure and depth of field off."
+                },
+                {
+                  "type": "image",
+                  "image": "blog/star-trails/ue-panel-output.webp",
+                  "width": 1134,
+                  "height": 1036,
+                  "alt": "Complete Movie Render Queue output tab with a 4K preset, 24 fps, ten-second duration, two spatial samples and PNG format.",
+                  "caption": "Movie Render Queue. The final sequence is 3840 × 2160, with two spatial samples per frame. The 4096 × 2048 star panorama sets the detail available to the lens."
+                }
+              ]
             },
             {
               "type": "paragraph",
