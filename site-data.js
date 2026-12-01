@@ -940,6 +940,7 @@ window.PORTFOLIO = {
         },
         {
           "id": "one-hour-in-ten-seconds",
+          "final": true,
           "software": ["unrealengine"],
           "number": 5,
           "title": "One Hour of Sky in Ten Seconds",
@@ -1415,6 +1416,7 @@ window.PORTFOLIO = {
         },
         {
           "id": "falling-plaster-and-flying-petals",
+          "final": true,
           "software": ["houdini", "karma"],
           "number": 4,
           "title": "Falling Plaster, Flying Petals",
@@ -2140,6 +2142,7 @@ window.PORTFOLIO = {
         },
         {
           "id": "daylight-and-the-limb",
+          "final": true,
           "software": ["houdini", "karma"],
           "aliases": [
             "post-007",
@@ -3233,6 +3236,7 @@ window.PORTFOLIO = {
         },
         {
           "id": "supernova-background-color",
+          "final": true,
           "software": ["houdini", "karma"],
           "number": 9,
           "title": "The Finished Supernova",

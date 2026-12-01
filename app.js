@@ -250,7 +250,8 @@
     return `<nav class="blog-subnav" aria-label="Blog categories"><span class="blog-subnav-label meta">JOURNAL</span><div class="blog-category-links">${['personal', 'scad'].map(key => `<a href="/blog/?category=${key}" ${category === key ? 'aria-current="page"' : ''}>${key === 'scad' ? 'SCAD' : 'Personal'}</a>`).join('')}</div></nav>`;
   }
 
-  const journalPostNumber = (post, entry) => `post #${String(entry.number ?? post.entries.indexOf(entry) + 1).padStart(3, '0')}`;
+  const journalEntryNumber = (post, entry) => entry.number ?? post.entries.indexOf(entry) + 1;
+  const journalPostNumber = (post, entry) => `post #${String(journalEntryNumber(post, entry)).padStart(3, '0')}`;
   const journalPostTitle = (post, entry) => `${post.title} — ${journalPostNumber(post, entry)}${entry.title ? `: ${entry.title}` : ''}`;
 
   function journalDate(entry) {
@@ -264,7 +265,9 @@
     const href = cleanRoute(`/blog/${post.id}${entry ? `/${entry.id}` : ''}`);
     const image = entry?.image || post.image;
     const excerpt = entry ? entry.excerpt : post.excerpt;
-    return `<a class="journal-card ${entry ? 'journal-post-card' : 'journal-project-card'}" href="${escape(href)}" aria-label="${entry ? 'Read' : 'Open project'} ${escape(title)}"><div class="journal-card-image"><img src="${asset(image)}" alt="${escape(entry?.imageAlt || post.imageAlt || title)}" width="1600" height="1000" /></div><div class="journal-card-copy"><div class="journal-card-meta meta"><span>${escape(post.category)}</span>${entry ? journalDate(entry) : ''}<span class="journal-card-arrow" aria-hidden="true">${arrow}</span></div><h2>${escape(post.title)}${entry ? ` <span class="journal-post-number">${journalPostNumber(post, entry)}</span>` : ''}${entry?.title ? `<span class="journal-entry-title">${escape(entry.title)}</span>` : ''}</h2>${excerpt ? `<p>${escape(excerpt)}</p>` : ''}</div></a>`;
+    const marker = entry ? `<span class="journal-cover-mark ${entry.final ? 'journal-final-ribbon' : 'journal-number-corner'}" aria-hidden="true">${entry.final ? 'Final' : escape(journalEntryNumber(post, entry))}</span>` : '';
+    const label = entry ? `Read ${title}${entry.final ? ' (final post)' : ''}` : `Open project ${title}`;
+    return `<a class="journal-card ${entry ? 'journal-post-card' : 'journal-project-card'}" href="${escape(href)}" aria-label="${escape(label)}"><div class="journal-card-image"><img src="${asset(image)}" alt="${escape(entry?.imageAlt || post.imageAlt || title)}" width="1600" height="1000" />${marker}</div><div class="journal-card-copy"><div class="journal-card-meta meta"><span>${escape(post.category)}</span>${entry ? journalDate(entry) : ''}<span class="journal-card-arrow" aria-hidden="true">${arrow}</span></div><h2>${escape(post.title)}${entry ? ` <span class="journal-post-number">${journalPostNumber(post, entry)}</span>` : ''}${entry?.title ? `<span class="journal-entry-title">${escape(entry.title)}</span>` : ''}</h2>${excerpt ? `<p>${escape(excerpt)}</p>` : ''}</div></a>`;
   }
 
   function blogPage(category) {
