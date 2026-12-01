@@ -114,10 +114,10 @@
   background: linear-gradient(45deg, transparent 49%, #aaa2b4 50%, #28262e 51.5%);
 }
 .journal-final-ribbon {
-  top: 19px; right: -34px; width: 142px; height: 24px;
+  top: 11px; right: -27px; width: 104px; height: 18px;
   display: grid; place-items: center; transform: rotate(35deg);
   border-block: 1px solid #a799bb; background: #e3d8f1; color: #33253f;
-  font-weight: 600; letter-spacing: .13em; text-transform: uppercase;
+  font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
 }
 .journal-card-copy { padding: 20px 23px 25px; }
 .journal-card-meta { display: flex; justify-content: space-between; align-items: center; font-size: 8px; color: var(--journal-muted); }
