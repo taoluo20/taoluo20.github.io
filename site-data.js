@@ -230,6 +230,543 @@ window.PORTFOLIO = {
   blog: { defaultCategory: 'scad' },
   posts: [
     {
+      "id": "star-trails",
+      "category": "SCAD",
+      "title": "Star Trails",
+      "image": "vfx/star-trails.webp",
+      "imageAlt": "Long warm and cool star trails circle the celestial pole in the AsterLoom portfolio shot.",
+      "excerpt": "I built an editable sky in Houdini and used Unreal to turn a field of stars into a growing exposure. The finished ten-second shot holds an hour of sky rotation.",
+      "entries": [
+        {
+          "id": "a-fixed-camera",
+          "number": 1,
+          "title": "A Fixed Camera Under a Moving Sky",
+          "publishedAt": "2026-11-30",
+          "image": "blog/star-trails/first-arc.webp",
+          "imageAlt": "Short warm and cool arcs curve around a common center on a black sky.",
+          "excerpt": "My first sky already made a convincing still. Playing it back showed me what was missing from the exposure.",
+          "blocks": [
+            {
+              "type": "video",
+              "size": "wide",
+              "src": "/assets/videos/blog/star-trails/first-arc.mp4",
+              "poster": "blog/star-trails/first-arc.webp",
+              "width": 1920,
+              "height": 1080,
+              "title": "Early rotating star trails on a black sky",
+              "caption": "The early motion test. Watch a bright mark near the edge of the frame. It moves around the pole with its full length already visible."
+            },
+            {
+              "type": "paragraph",
+              "text": "What I like about a star-trail photograph is that the camera can stay in one place and still record a great deal of movement. For AsterLoom I wanted to see the part the photograph leaves out. What does the sky look like a few seconds after the shutter opens, when the longest line is still just a dot?"
+            },
+            {
+              "type": "image",
+              "image": "blog/star-trails/paranal.webp",
+              "width": 1280,
+              "height": 852,
+              "alt": "Star trails arc above the Paranal landscape and a spiral sculpture.",
+              "caption": "The landscape gives the eye a fixed reference. Near the center of rotation the tracks are short. Toward the edges they sweep much farther.",
+              "credit": "ESO/A. Santerne · CC BY 4.0. Resized for this article.",
+              "sourceUrl": "https://www.eso.org/public/images/potw2040a/",
+              "sourceLabel": "Spirals and stars · ESO"
+            },
+            {
+              "type": "heading",
+              "text": "Placing the observer inside the stars"
+            },
+            {
+              "type": "paragraph",
+              "text": "I started in Houdini with two views of the same problem. I could look at a galaxy as a cloud of points from outside, or stand at one point in it and look out. For a camera on the ground I needed the second view. I projected each source along its direction from the observer onto a dome, put the camera at the center, and carried color and apparent brightness onto the points."
+            },
+            {
+              "type": "mediaRow",
+              "items": [
+                {
+                  "type": "image",
+                  "image": "blog/star-trails/first-points.webp",
+                  "width": 1600,
+                  "height": 900,
+                  "alt": "Individual bright stars in the fixed-camera sky without trails.",
+                  "caption": "The point field in the early scene."
+                },
+                {
+                  "type": "image",
+                  "image": "blog/star-trails/first-shutter.webp",
+                  "width": 1600,
+                  "height": 900,
+                  "alt": "The same sky appears as short curved lines even on the first frame of the early motion test.",
+                  "caption": "First frame with the early shutter effect enabled. The arcs are already there."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "What the still concealed"
+            },
+            {
+              "type": "paragraph",
+              "text": "The circles read well in a still. In motion, both ends of every mark slid together, as if the shutter had opened before the shot began. I kept the camera fixed and held on to that test. I wanted more variation in the sizes and brightnesses of the stars. Once that field worked, I could come back to the other problem and make each mark grow from a point."
+            }
+          ]
+        },
+        {
+          "id": "building-the-star-field",
+          "number": 2,
+          "title": "Choosing Which Stars to Keep",
+          "publishedAt": "2026-11-30",
+          "image": "blog/star-trails/catalog-points.webp",
+          "imageAlt": "A group of fine white, warm and blue points at different brightnesses in the Houdini star field.",
+          "excerpt": "The first stars looked too isolated. I used catalog magnitudes to fill the gaps, then adjusted the width and color of the points in Houdini.",
+          "blocks": [
+            {
+              "type": "video",
+              "size": "wide",
+              "src": "/assets/videos/blog/star-trails/catalog-field.mp4",
+              "poster": "blog/star-trails/catalog-field.webp",
+              "width": 1920,
+              "height": 1080,
+              "title": "Magnitude-nine catalog selection against black",
+              "caption": "The magnitude-nine selection on black, viewed through the growing-exposure material. The faint tracks fill the space between a few much brighter lines."
+            },
+            {
+              "type": "heading",
+              "text": "Giving the bright stars some company"
+            },
+            {
+              "type": "paragraph",
+              "text": "In my photographic references, a few stars stood out, but the space around them was full of very fine light. My first render had too many separate, equally legible dots. I had tried adding procedural populations with galpy while exploring fictional skies. For this shot I wanted to pick stars by how bright they appeared from the observer, so I built an editable point field from catalog records."
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "I brought in "
+                },
+                {
+                  "text": "Hipparcos and Tycho-2",
+                  "href": "https://www.cosmos.esa.int/web/hipparcos"
+                },
+                {
+                  "text": ", then added selected "
+                },
+                {
+                  "text": "Gaia DR3",
+                  "href": "https://www.cosmos.esa.int/web/gaia/dr3"
+                },
+                {
+                  "text": " records. I retained the source ID, sky direction, magnitude and passband on each point. Known catalog matches let me remove duplicates while keeping close pairs of stars distinct."
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "size": "wide",
+              "image": "blog/star-trails/catalog-network.webp",
+              "width": 1768,
+              "height": 806,
+              "alt": "Houdini source switch linking the Hipparcos table, two simulation caches and the editable catalog to the preview and render branches.",
+              "caption": "The source switch let me compare the older sky models with the editable catalog. I used the catalog branch on the right for this shot."
+            },
+            {
+              "type": "heading",
+              "text": "Counting stars and sizing them"
+            },
+            {
+              "type": "mediaRow",
+              "items": [
+                {
+                  "type": "image",
+                  "image": "blog/star-trails/bright-selection.webp",
+                  "width": 1600,
+                  "height": 900,
+                  "alt": "A sparse selection of bright tracks against a black sky.",
+                  "caption": "Magnitude limit 6 · 5,049 stars."
+                },
+                {
+                  "type": "image",
+                  "image": "blog/star-trails/balanced-selection.webp",
+                  "width": 1600,
+                  "height": 900,
+                  "alt": "A finer, denser field fills the gaps between the bright tracks.",
+                  "caption": "Magnitude limit 9 · 130,441 stars. Same camera and exposure."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "I compared the selections against black. At six, I could trace individual lines but large areas felt empty. At nine, the finer tracks joined up visually and the brighter ones still stood apart. I treated the cutoff as a visual choice because Hipparcos V, Tycho’s estimated V and Gaia G measure light in different bands."
+            },
+            {
+              "type": "image",
+              "image": "blog/star-trails/star-size.webp",
+              "width": 609,
+              "height": 135,
+              "alt": "Point Diameter, Size by Magnitude and Stable Size Variation controls in Houdini.",
+              "caption": "I set the width in degrees, then let brighter stars occupy more of the sky. Stable variation kept a star the same size from frame to frame."
+            },
+            {
+              "type": "paragraph",
+              "text": "To see what width alone was doing, I re-rendered the same 15,537-point sky twice in Houdini at 8,192 × 4,096. These close-ups show the same patch of the star map at the same display exposure, before Unreal stretches the points into trails."
+            },
+            {
+              "type": "mediaRow",
+              "items": [
+                {
+                  "type": "image",
+                  "image": "blog/star-trails/thin-footprint.webp",
+                  "width": 360,
+                  "height": 240,
+                  "alt": "A tight group of blue and warm stars with narrow luminous cores.",
+                  "caption": "0.65× point diameter."
+                },
+                {
+                  "type": "image",
+                  "image": "blog/star-trails/thick-footprint.webp",
+                  "width": 360,
+                  "height": 240,
+                  "alt": "The same cluster with wider cores and more light around neighboring stars.",
+                  "caption": "1.6× point diameter. The stars keep their positions."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Increasing the diameter fattened every track I already had. Raising the magnitude limit added tracks in the gaps. Keeping those controls separate let me build up a fine background without thickening the brightest lines. For color I used B−V for the Hipparcos and Tycho stars and the relative blue, broad and red band fluxes for Gaia. Those gave me starting colors. A white-mix control let me pull back their saturation while keeping a few warm and cool tracks distinct."
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Catalog data from ESA’s Hipparcos and Tycho-2 missions and from "
+                },
+                {
+                  "text": "ESA/Gaia/DPAC",
+                  "href": "https://www.cosmos.esa.int/web/gaia/credits"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "one-sky-in-two-applications",
+          "number": 3,
+          "title": "Getting the Same Sky into Unreal",
+          "publishedAt": "2026-11-30",
+          "image": "blog/star-trails/gradient-selection.webp",
+          "imageAlt": "Fine star trails seen through the Unreal camera above a fixed blue horizon gradient.",
+          "excerpt": "I wanted to see the whole star field in Houdini and move the camera freely in Unreal. A sky texture and its coordinate information connected the two.",
+          "blocks": [
+            {
+              "type": "video",
+              "size": "wide",
+              "src": "/assets/videos/blog/star-trails/published-sky.mp4",
+              "poster": "blog/star-trails/gradient-selection.webp",
+              "width": 1920,
+              "height": 1080,
+              "title": "Published Houdini sky seen from a fixed Unreal camera",
+              "caption": "An Unreal camera test using the published magnitude-nine sky. The horizon keeps its blue gradient while the stars travel across it."
+            },
+            {
+              "type": "heading",
+              "text": "Two views of one set of directions"
+            },
+            {
+              "type": "paragraph",
+              "text": "I liked being able to see the entire sky at once in Houdini. On a flat atlas I could follow the dense band across the full field. From inside the dome I could check what the same stars looked like through a camera. I kept both views attached to the same source, so changing a star’s size or color carried through to both."
+            },
+            {
+              "type": "image",
+              "image": "blog/star-trails/preview-network.webp",
+              "width": 984,
+              "height": 906,
+              "alt": "Atlas UVs on the left and an inward-facing sphere on the right feed the same Houdini preview switch.",
+              "caption": "The left branch lays the stars out on a flat map. On the right I give the dome latitude–longitude UVs and reverse the surface so I can look out from inside."
+            },
+            {
+              "type": "heading",
+              "text": "What crosses between applications"
+            },
+            {
+              "type": "image",
+              "image": "blog/star-trails/published-atlas.webp",
+              "width": 2048,
+              "height": 1024,
+              "alt": "A wide black latitude–longitude map filled with thousands of fine points along a denser central band.",
+              "caption": "The actual 4,096 × 2,048 star EXR used for the portfolio shot, displayed here with an exposure lift so its faint points are visible."
+            },
+            {
+              "type": "image",
+              "image": "blog/star-trails/atlas-detail.webp",
+              "width": 720,
+              "height": 500,
+              "alt": "Closer view of individual stars in the same published map.",
+              "caption": "A detail from the same map at the same display exposure. These points still have no trail length."
+            },
+            {
+              "type": "paragraph",
+              "text": "I baked the points into a linear EXR using their direction, emission and angular diameter. Longitude wraps around the left and right edges, so a star on that seam has to continue on the opposite side. I sent the Galactic coordinate frame and latitude–longitude projection along with the texture. In Unreal I used the observer’s latitude and sidereal angle to put the camera ray into equatorial coordinates, then transformed it into the Galactic frame of the EXR. That put the rotation pole in the right place in the camera view."
+            },
+            {
+              "type": "image",
+              "size": "wide",
+              "image": "blog/star-trails/render-layers-network.webp",
+              "width": 1734,
+              "height": 801,
+              "alt": "Houdini star output, local background and deep-sky branches join at the dome output.",
+              "caption": "I could inspect all three layers together on the Houdini dome and still address the stars, local background and deep sky separately in Unreal."
+            },
+            {
+              "type": "paragraph",
+              "text": "I left the horizon out of the star texture. The observer’s latitude and viewing direction belong to the shot in Unreal. I also kept the local sky gradient separate. With the star texture rotating and the gradient sampled in the camera’s local sky, the base of the frame stays lighter throughout the exposure. That gave me a fixed visual reference even with no landscape in view."
+            },
+            {
+              "type": "image",
+              "image": "blog/star-trails/ue-layers-network.webp",
+              "width": 666,
+              "height": 552,
+              "alt": "SkyTexture, Camera Vector and LocalTexture feed separate pins of the Unreal sky material.",
+              "caption": "On the Unreal side, the star map and local sky enter through different texture pins. I could dial the local gradient up or down without changing the star exposure."
+            },
+            {
+              "type": "heading",
+              "text": "Trying the Milky Way behind the tracks"
+            },
+            {
+              "type": "mediaRow",
+              "items": [
+                {
+                  "type": "image",
+                  "image": "blog/star-trails/local-sky.webp",
+                  "width": 1600,
+                  "height": 900,
+                  "alt": "Short star trails on a smooth blue sky.",
+                  "caption": "Local sky gradient."
+                },
+                {
+                  "type": "image",
+                  "image": "blog/star-trails/celestial-layer.webp",
+                  "width": 1600,
+                  "height": 900,
+                  "alt": "The same star trails over a luminous diagonal band of diffuse galactic light.",
+                  "caption": "Same stars and gradient, with the celestial diffuse layer added."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "I also tried a broad Milky Way layer from "
+                },
+                {
+                  "text": "NASA’s Deep Star Maps",
+                  "href": "https://svs.gsfc.nasa.gov/4851/"
+                },
+                {
+                  "text": ". I sampled its diffuse light in celestial coordinates, so it turned with the stars, while the local gradient stayed tied to the horizon. I kept it on a separate input so I could judge the star spacing against a plain sky again. Diffuse map by Ernie Wright, NASA/Goddard SVS, using ESA/Gaia/DPAC data."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "growing-the-exposure",
+          "number": 4,
+          "title": "Making the Shutter Stay Open",
+          "publishedAt": "2026-11-30",
+          "image": "blog/star-trails/growing-exposure.webp",
+          "imageAlt": "Blue and gold paths grow around a fixed pole above a dark blue horizon.",
+          "excerpt": "I tied the sky angle and the shutter interval to the same clock. One end of each trail stayed where the star first appeared.",
+          "blocks": [
+            {
+              "type": "video",
+              "size": "wide",
+              "src": "/assets/videos/blog/star-trails/growing-exposure.mp4",
+              "poster": "blog/star-trails/growing-exposure.webp",
+              "width": 1920,
+              "height": 1080,
+              "title": "Sparse star field accumulating into arcs in Unreal Engine",
+              "caption": "This time the first frame is a field of points. I used a sparse sky here so I could follow one star from the moment the shutter opened."
+            },
+            {
+              "type": "heading",
+              "text": "Keeping the first sample in place"
+            },
+            {
+              "type": "paragraph",
+              "text": "In the early test the shutter already contained a full arc on frame one. I changed two material parameters in Sequencer. The current sky angle advances from its starting value, and the exposure interval grows from zero by exactly the same angular distance. The oldest sample now lands where the star was at the start of the shot. The newest follows its current position."
+            },
+            {
+              "type": "mediaRow",
+              "items": [
+                {
+                  "type": "image",
+                  "image": "blog/star-trails/shutter-first.webp",
+                  "width": 1000,
+                  "height": 690,
+                  "alt": "The close view starts with separated bright star points.",
+                  "caption": "Shutter just opened."
+                },
+                {
+                  "type": "image",
+                  "image": "blog/star-trails/shutter-middle.webp",
+                  "width": 1000,
+                  "height": 690,
+                  "alt": "Short lines extend from the starting positions across the same region of the sky.",
+                  "caption": "Halfway through the same exposure."
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "image": "blog/star-trails/ue-shutter-network.webp",
+              "width": 686,
+              "height": 496,
+              "alt": "ExposureMinutes, Samples, Angle, TailPower and HeadGain wired in order to the Unreal material’s custom shader.",
+              "caption": "The shutter inputs on the parent material. The sample count defaults to 256 here. I raised it to 1,024 for the final shot."
+            },
+            {
+              "type": "code",
+              "label": "Unreal material · sample angle inside the shutter",
+              "code": "float fraction = count == 1 ? 0.0 : (float)i/(count-1);\nfloat a = a0 - fraction*arc;"
+            },
+            {
+              "type": "paragraph",
+              "text": "Here a0 is the current sky angle in radians. At fraction zero, the shader samples the head of the trail. At one, it subtracts the whole arc and reaches the opening angle. I sampled the star texture between those positions, weighted the older light down, and added a little extra light to the head so the direction stayed legible."
+            },
+            {
+              "type": "image",
+              "image": "blog/star-trails/shutter-last.webp",
+              "width": 1000,
+              "height": 690,
+              "alt": "Long curved tracks now fill the same crop around the center of rotation.",
+              "caption": "The shutter at its widest. The outer stars travel farther across the image than the ones near the pole."
+            },
+            {
+              "type": "heading",
+              "text": "Separating trail length from brightness"
+            },
+            {
+              "type": "image",
+              "image": "blog/star-trails/ue-exposure.webp",
+              "width": 968,
+              "height": 490,
+              "alt": "Final shot controls showing 60 virtual minutes, 1,024 samples and zero camera exposure compensation.",
+              "caption": "The final preset in my Unreal control panel. Sixty virtual minutes draws a 15.041° arc while camera exposure compensation stays at zero."
+            },
+            {
+              "type": "paragraph",
+              "text": "Virtual minutes controlled how far back through the rotation the material looked. Gain controlled how bright those samples appeared. I left camera motion blur off in Movie Render Queue. The curves were already in the material, and I wanted to judge their heads and tails directly."
+            }
+          ]
+        },
+        {
+          "id": "one-hour-in-ten-seconds",
+          "number": 5,
+          "title": "One Hour of Sky in Ten Seconds",
+          "publishedAt": "2026-11-30",
+          "image": "blog/star-trails/hour-one.webp",
+          "imageAlt": "Fine warm and cool arcs circle the pole over a subdued blue gradient in the final shot.",
+          "excerpt": "I compared one, two and three hours of sky rotation over the same ten seconds of screen time, then chose the arc length for the final shot.",
+          "blocks": [
+            {
+              "type": "video",
+              "size": "wide",
+              "src": "/assets/videos/vfx/star-trails.mp4",
+              "poster": "blog/star-trails/hour-one.webp",
+              "width": 1920,
+              "height": 1080,
+              "title": "Star Trails · the finished ten-second portfolio shot",
+              "caption": "The finished AsterLoom shot. Ten seconds on screen cover one hour of sky rotation, with a fixed camera and a magnitude-nine star field."
+            },
+            {
+              "type": "heading",
+              "text": "A longer take needed more sky movement"
+            },
+            {
+              "type": "paragraph",
+              "text": "When I first stretched the playback, the trail still ended at the same length. Watching it take longer to get there missed what I wanted from a longer exposure. I kept the edit at ten seconds and rendered three different amounts of sky rotation. Each take starts on the same stars with the same camera exposure. I used a sidereal day of about 23 hours 56 minutes per turn, so one virtual hour sweeps a little over 15°."
+            },
+            {
+              "type": "mediaRow",
+              "items": [
+                {
+                  "type": "image",
+                  "image": "blog/star-trails/final-points.webp",
+                  "width": 1600,
+                  "height": 900,
+                  "alt": "Small points of light at the start of the portfolio shot.",
+                  "caption": "Opening frame."
+                },
+                {
+                  "type": "image",
+                  "image": "blog/star-trails/final-halfway.webp",
+                  "width": 1600,
+                  "height": 900,
+                  "alt": "A finer set of short trails forms against the same sky halfway through.",
+                  "caption": "Five seconds in, the sky has turned through half the final arc."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "Comparing the last frame"
+            },
+            {
+              "type": "image",
+              "image": "blog/star-trails/hour-one.webp",
+              "width": 1600,
+              "height": 900,
+              "alt": "One hour of sky rotation leaves gaps between warm and cool narrow arcs.",
+              "caption": "One hour · about 15° of sky rotation. My choice for the shot."
+            },
+            {
+              "type": "mediaRow",
+              "items": [
+                {
+                  "type": "image",
+                  "image": "blog/star-trails/hour-two.webp",
+                  "width": 1600,
+                  "height": 900,
+                  "alt": "Two hours of rotation produce longer, more continuous bright arcs.",
+                  "caption": "Two hours · about 30°."
+                },
+                {
+                  "type": "image",
+                  "image": "blog/star-trails/hour-three.webp",
+                  "width": 1600,
+                  "height": 900,
+                  "alt": "Three hours of rotation fill much more of the field with long curved lines.",
+                  "caption": "Three hours · about 45°."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "I pointed the camera north at 40° elevation, with the observer at 35° north. That put the center of rotation inside the frame, where the short inner tracks and long outer ones could be read together. At two and three hours the neighboring arcs began to join into rings. I kept the one-hour take because I could still pick out a warm trail, follow it to its end and find the gap before the next star."
+            },
+            {
+              "type": "paragraph",
+              "text": "I used the 130,441-star selection and kept the local gradient. The optional galaxy layer is off in this shot. That quiet blue underneath the stars was enough to hold the frame together as the brighter arcs grew."
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Watch Star Trails in the VFX portfolio",
+                  "href": "/vfx/star-trails/"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "petal-dissolve",
       "title": "Petal Dissolve",
       "category": "SCAD",
