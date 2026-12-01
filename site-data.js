@@ -1268,6 +1268,52 @@ window.PORTFOLIO = {
             },
             {
               "type": "heading",
+              "text": "Reading the two gusts"
+            },
+            {
+              "type": "paragraph",
+              "text": "I watched the plume just above David’s brow. On the first gust the petals lift close to the curls. By the second they carry farther into the open space on the right. From the shot camera, the strands in front of the face and behind the hair can overlap. I moved a second camera around the intact cast to see how much wind was passing on each side."
+            },
+            {
+              "type": "video",
+              "src": "/assets/videos/blog/petal-dissolve/wind-streamlines.mp4",
+              "poster": "blog/petal-dissolve/wind-streamlines.webp",
+              "width": 1024,
+              "height": 792,
+              "title": "An orbit through David’s three-dimensional wind field in Houdini",
+              "caption": [
+                { "text": "The camera moves around the same 96 frames of wind. Follow a line past the nose or behind the curls to see its depth. " },
+                { "text": "Play the wind and petal render side by side.", "href": "/assets/videos/blog/petal-dissolve/wind-render-comparison.mp4" }
+              ],
+              "size": "wide"
+            },
+            {
+              "type": "paragraph",
+              "text": "In Houdini I sampled the POP Wind target velocity (targetv) into a 3D velocity volume for each frame. I placed 144 seeds at different depths and used Volume Trail to trace the wind from each one. The triangular markers sit partway along the lines and point downstream. Color shows the full 3D wind speed on a fixed scale of 0–19 scene units per second. The petals respond through drag, so their motion can lag behind a change in the wind."
+            },
+            {
+              "type": "mediaRow",
+              "items": [
+                {
+                  "type": "image",
+                  "image": "blog/petal-dissolve/wind-flow-frame-32.webp",
+                  "width": 1024,
+                  "height": 792,
+                  "alt": "Frame 32. Blue and cyan streamlines pass in front of David and disappear behind the plaster curls, above a perspective floor grid.",
+                  "caption": "Frame 32. The first gust lifts past the brow. The median speed in the sampled volume is 5.6 scene units/s."
+                },
+                {
+                  "type": "image",
+                  "image": "blog/petal-dissolve/wind-flow-frame-62.webp",
+                  "width": 1024,
+                  "height": 792,
+                  "alt": "Frame 62 from the same angle. Green and yellow streamlines with small triangular arrows rise beyond the hair and pass in front of the cheek.",
+                  "caption": "Frame 62, from the same camera. More of the wind turns green and yellow in the second gust. The volume’s median speed reaches 8.4 scene units/s."
+                }
+              ]
+            },
+            {
+              "type": "heading",
               "text": "Letting each petal tumble"
             },
             {
