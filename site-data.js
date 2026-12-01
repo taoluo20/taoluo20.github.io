@@ -235,137 +235,139 @@ window.PORTFOLIO = {
       "category": "SCAD",
       "image": "blog/petal-dissolve/finished-shot.webp",
       "imageAlt": "An opening crosses David’s brow as red petals rise from the dissolving head.",
-      "excerpt": "I started with a rose shedding petals and ended with a plaster portrait coming apart in the wind. These studies follow the release edge, the wind, the shape of the openings and the weight of the falling pieces.",
+      "excerpt": "A plaster cast of David breaks apart in a gust of red petals. I followed the shot from the museum scan and the first wind tests to the moment a piece of the brow breaks free and falls.",
       "entries": [
         {
-          "id": "where-the-petals-start",
+          "id": "preparing-david",
           "number": 1,
-          "title": "Where the Petals Start",
+          "title": "Preparing David for the Dissolve",
           "publishedAt": "2026-11-30",
-          "image": "blog/petal-dissolve/rose-study.webp",
-          "imageAlt": "Red petals lift from the top of a rose above a gray landscape.",
-          "excerpt": "A moving cut on a rose let me line up the first petal with the surface it came from.",
+          "image": "blog/petal-dissolve/plaster-cast.webp",
+          "imageAlt": "An intact plaster cast of David’s head in the gray studio.",
+          "excerpt": "I used the curls, brow and bridge of the nose to judge how much plaster I could take away while the face was still recognizable.",
           "blocks": [
             {
               "type": "video",
-              "src": "/assets/videos/blog/petal-dissolve/rose-study.mp4",
-              "poster": "blog/petal-dissolve/rose-study.webp",
+              "src": "/assets/videos/blog/petal-dissolve/david-first-release.mp4",
+              "poster": "blog/petal-dissolve/david-first-release.webp",
               "width": 1920,
               "height": 1080,
-              "title": "Rose disintegration study in Houdini",
-              "caption": "The original rose study. The upper petals lift into the wind while the leaves and stem are still standing.",
+              "title": "Scattered openings on David",
+              "caption": "Openings spread through the plaster while small red petals drift out to the right. Watch the bridge of the nose as the brow opens around it.",
               "size": "wide"
             },
             {
+              "type": "heading",
+              "text": "Starting from the cast"
+            },
+            {
               "type": "paragraph",
               "children": [
                 {
-                  "text": "I started this shot in Deborah Fowler’s Houdini class. After watching "
+                  "text": "I started with "
                 },
                 {
-                  "text": "Giuseppe Flora’s Gommage FX tutorial",
-                  "href": "https://www.sidefx.com/tutorials/how-to-create-a-gommage-fx/"
+                  "text": "SMK’s scan of the Head of David",
+                  "href": "https://open.smk.dk/artwork/image/KAS2232"
                 },
                 {
-                  "text": ", I wanted to see whether I could follow a rose petal from the flower into the air. The first thing I needed to get right was where it appeared."
+                  "text": ", an 1890 plaster cast after Michelangelo in the Royal Cast Collection. The deep cuts between the curls gave me places to start losing material. The brow and the bridge of the nose gave me a way to judge whether the face was still readable."
                 }
               ]
             },
             {
-              "type": "heading",
-              "text": "Releasing the cut edge"
+              "type": "image",
+              "image": "blog/petal-dissolve/plaster-cast.webp",
+              "width": 1600,
+              "height": 900,
+              "alt": "The intact head of David, lit from above and framed slightly left of center against a gray studio backdrop.",
+              "caption": "I kept the camera fixed and left space to the right for the petals."
             },
             {
               "type": "paragraph",
-              "text": "I moved a horizontal Clip plane down through the rose, from the bloom toward the stem. I scattered points on the surface and inside a volume made from the rose. As the plane reached those points, they became particle sources. The part of the flower I could still see and the red trail leaving it shared an edge."
+              "text": "I rotated the STL into Houdini’s Y-up coordinates, welded coincident points with Fuse, then used PolyReduce to bring the scan to 180,000 polygons. After checking the curls and eyelids in the shot camera, I aligned the base with the floor, rebuilt the normals and cached the intact head. Every dissolve test started from that surface."
+            },
+            {
+              "type": "heading",
+              "text": "Finding the scale of a petal"
+            },
+            {
+              "type": "paragraph",
+              "text": "I rendered the same moment twice. In one test I emitted three times as many petals at the original size. In the other I kept the original count and doubled their size. I looked along the hairline, where each petal passes in front of pale plaster and its shape is easy to see."
             },
             {
               "type": "mediaRow",
               "items": [
                 {
                   "type": "image",
-                  "image": "blog/petal-dissolve/rose-edge.webp",
-                  "width": 700,
-                  "height": 500,
-                  "alt": "Close view of the red bloom shedding fine pieces along its top edge.",
-                  "caption": "The cut reaches the bloom."
+                  "image": "blog/petal-dissolve/david-fine-petals.webp",
+                  "width": 725,
+                  "height": 650,
+                  "alt": "Small red petals form a fine fringe along the upper edge of David’s curls.",
+                  "caption": "Original size, three times the count."
                 },
                 {
                   "type": "image",
-                  "image": "blog/petal-dissolve/rose-trail.webp",
-                  "width": 700,
-                  "height": 500,
-                  "alt": "The stem and leaves remain under a rising trail of red pieces.",
-                  "caption": "A little later, the red trail has cleared the leaves."
+                  "image": "blog/petal-dissolve/david-broad-petals.webp",
+                  "width": 725,
+                  "height": 650,
+                  "alt": "Larger individual red petals stand out at the edge of the same curls.",
+                  "caption": "Double the size, original count. Same frame and crop."
                 }
               ]
             },
             {
+              "type": "paragraph",
+              "text": "The larger pieces overlapped like scales along the hairline. I went back to the smaller petal and thinned out the stream. That gave the holes in the plaster room to show through."
+            },
+            {
               "type": "heading",
-              "text": "Giving each petal its own last frame"
+              "text": "Opening the surface in several places"
             },
             {
               "type": "paragraph",
-              "text": "I used SideFX Labs Tree Simple Leaf for the small shapes and copied one onto each simulated point. Each point carried its own starting orientation, spin axis and spin speed. For the dust pass I used POP Group to select each petal on the last simulation step of its life. POP Replicate replaced it with twelve smaller particles that inherited its motion. That let dust peel off the trail while younger petals were still turning."
-            },
-            {
-              "type": "heading",
-              "text": "Taking the plane out of the shot"
+              "text": "I scattered 36 starting points over the scan. Distance to the nearest point gave me a release order, and surface noise broke up the edges. I spread the release across frames 15 to 75. That let an opening in the hair grow at the same time as one at the cheek, with a strip of plaster still connecting them."
             },
             {
               "type": "mediaRow",
               "items": [
                 {
                   "type": "image",
-                  "image": "blog/petal-dissolve/sphere-front.webp",
-                  "width": 1280,
-                  "height": 720,
-                  "alt": "One side of a pale sphere recedes behind a stream of red particles.",
-                  "caption": "A growth front crossing the sphere."
+                  "image": "blog/petal-dissolve/david-first-openings.webp",
+                  "width": 640,
+                  "height": 700,
+                  "alt": "Separate dark openings appear in the hair and around the eyes while the nose is intact.",
+                  "caption": "Early in the release, the brow and the nose still hold together."
                 },
                 {
                   "type": "image",
-                  "image": "blog/petal-dissolve/sphere-trail.webp",
-                  "width": 1280,
-                  "height": 720,
-                  "alt": "A curved strip of the sphere is surrounded by a tall ribbon of particles.",
-                  "caption": "Later in the same test, a curved sliver of surface remains."
+                  "image": "blog/petal-dissolve/david-later-openings.webp",
+                  "width": 640,
+                  "height": 700,
+                  "alt": "Wider openings cut through the brow, with fine red petals passing the cheek.",
+                  "caption": "Twenty frames later. The opening above the eye has reached the brow."
                 }
               ]
             },
             {
               "type": "paragraph",
-              "text": "On a plain sphere I tried a mask that spread between neighboring points. Noise delayed parts of the advancing edge. The clean silhouette made it easier to see where the surface was holding together, an issue that became much more visible once I put the effect on a face."
-            },
-            {
-              "type": "paragraph",
               "children": [
                 {
-                  "text": "Rose model by "
+                  "text": "Head of David, KAS2232 · SMK, National Gallery of Denmark",
+                  "href": "https://open.smk.dk/artwork/image/KAS2232"
                 },
                 {
-                  "text": "Heliona",
-                  "href": "https://sketchfab.com/3d-models/rose-6281bf3703584323bb4d8326f1f1b59d"
+                  "text": " · "
                 },
                 {
-                  "text": ", used and modified for the dissolve under "
-                },
-                {
-                  "text": "CC BY 4.0",
-                  "href": "https://creativecommons.org/licenses/by/4.0/"
-                },
-                {
-                  "text": ". Lighting reference used in the rose study: "
-                },
-                {
-                  "text": "Qwantani Night (Pure Sky), Greg Zaal and Jarod Guest / Poly Haven",
-                  "href": "https://polyhaven.com/a/qwantani_night_puresky"
-                },
-                {
-                  "text": "."
+                  "text": "Public Domain Mark",
+                  "href": "https://creativecommons.org/publicdomain/mark/1.0/"
                 }
               ]
             }
+          ],
+          "aliases": [
+            "where-the-petals-start"
           ]
         },
         {
@@ -375,7 +377,7 @@ window.PORTFOLIO = {
           "publishedAt": "2026-11-30",
           "image": "blog/petal-dissolve/wind-study.webp",
           "imageAlt": "Red petals stream past the curls and cheek of a pale plaster head.",
-          "excerpt": "A cast of David gave the wind a familiar silhouette to work against. I compared petal shapes, density and the path of the plume.",
+          "excerpt": "From the same camera I compared a steady wind with two turning gusts, watching where the red stream crossed the face.",
           "blocks": [
             {
               "type": "video",
@@ -389,50 +391,11 @@ window.PORTFOLIO = {
             },
             {
               "type": "heading",
-              "text": "A face to read through the petals"
+              "text": "Bending the stream"
             },
             {
               "type": "paragraph",
-              "children": [
-                {
-                  "text": "I used "
-                },
-                {
-                  "text": "SMK’s scan of the Head of David",
-                  "href": "https://open.smk.dk/artwork/image/KAS2232"
-                },
-                {
-                  "text": ", an 1890 plaster cast after Michelangelo from the Royal Cast Collection. I kept the pale surface, gray studio and a fixed camera. Against that setup I could tell immediately whether the red particles were tracing the brow or covering it."
-                }
-              ]
-            },
-            {
-              "type": "image",
-              "image": "blog/petal-dissolve/plaster-cast.webp",
-              "width": 1600,
-              "height": 900,
-              "alt": "Intact plaster head of David on a softly lit studio floor.",
-              "caption": "The intact cast in the shot. The hair, brow and neck give me three landmarks for judging the release."
-            },
-            {
-              "type": "heading",
-              "text": "How large should a petal look?"
-            },
-            {
-              "type": "image",
-              "image": "blog/petal-dissolve/rose-prototypes.webp",
-              "width": 1280,
-              "height": 600,
-              "alt": "Four red petal prototypes arranged from broad, open forms to narrow, folded ones.",
-              "caption": "A separate shape study with broader rose petals, shown under studio lighting."
-            },
-            {
-              "type": "paragraph",
-              "text": "I tried broader, folded petals and compared larger petals against a denser stream of small ones. I kept the slim Labs shape from the rose exercise. When it turns edge-on it almost disappears, then opens into a red fleck again. I could add density that way and still leave openings through which to see the sculpture."
-            },
-            {
-              "type": "heading",
-              "text": "Putting a turn in the wind"
+              "text": "With the smaller petals in place, the stream still traveled in one direction for most of the shot. I wanted its angle to change while the head stayed still, so the eye could follow one gust from the curls out into the empty side of the frame."
             },
             {
               "type": "mediaRow",
@@ -457,7 +420,11 @@ window.PORTFOLIO = {
             },
             {
               "type": "paragraph",
-              "text": "My first wind pushed too straight across the frame. I brought over the animated POP Wind from my character study. Its direction changes over time and two gusts bunch the petals together, then open up the stream. I kept the tumble downstream of the wind so a petal could turn while its path followed the gust."
+              "text": "I animated the direction of a POP Wind in Houdini and gave it two gusts, one near frame 32 and another near 62. I also increased the number of petals while keeping their size, camera and lighting fixed. The denser stream made each change of direction easier to follow."
+            },
+            {
+              "type": "heading",
+              "text": "Letting each petal tumble"
             },
             {
               "type": "image",
@@ -469,25 +436,11 @@ window.PORTFOLIO = {
             },
             {
               "type": "paragraph",
-              "children": [
-                {
-                  "text": "Scan credit: "
-                },
-                {
-                  "text": "SMK – National Gallery of Denmark, KAS2232",
-                  "href": "https://open.smk.dk/artwork/image/KAS2232"
-                },
-                {
-                  "text": " · "
-                },
-                {
-                  "text": "Public Domain Mark",
-                  "href": "https://creativecommons.org/publicdomain/mark/1.0/"
-                },
-                {
-                  "text": "."
-                }
-              ]
+              "text": "The wind sets the path of the particle. A POP Spin farther down the network turns the petal on that path. As a petal turns edge-on it narrows to a red line, then flashes broadside again. That variation kept individual petals visible even where the plume bunched together."
+            },
+            {
+              "type": "paragraph",
+              "text": "With the wind working, my eye went back to the face. The plume was changing shape over time, but the gaps in the plaster were still opening in even circles."
             }
           ]
         },

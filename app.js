@@ -269,6 +269,12 @@
 
   function blogPage(category) {
     const posts = data.posts.filter(post => blogCategory(post.category) === category);
+    if (category === 'scad') {
+      const ranks = new Map(data.projects.map((project, index) => [project.id, index]));
+      ranks.set('magic-crystal-overload', data.projects.length + 1);
+      const rank = post => ranks.get(post.id) ?? data.projects.length;
+      posts.sort((a, b) => rank(a) - rank(b));
+    }
     return `${blogNavigation(category)}<section class="journal-index"><header class="journal-index-heading"><div><span class="journal-kicker meta">A WORKING COLLECTION</span><h1>Blog<span>.</span></h1></div><p>Notes, experiments,<br>and things in the making.</p></header>${posts.length ? `<div class="blog-grid journal-grid">${posts.map(post => journalCard(post)).join('')}</div>` : `<div class="journal-empty"><span class="meta">PERSONAL</span><p>A little more to come.</p><span>Work in progress.</span></div>`}</section>`;
   }
 
