@@ -29,7 +29,7 @@
   const cleanRoute = value => {
     const url = new URL(value, location.origin);
     const pathname = url.pathname.replace(/\/index\.html$/, '/').replace(/\/+$/, '') + '/';
-    return pathname + url.search;
+    return (data.legacyBlogIndexPaths?.includes(pathname) ? '/blog/' : pathname) + url.search;
   };
   const getRoute = () => cleanRoute(location.pathname + location.search);
   const getProject = id => data.projects.find(project => project.id === id);
@@ -275,12 +275,13 @@
       const rank = post => ranks.get(post.id) ?? data.projects.length;
       posts.sort((a, b) => rank(a) - rank(b));
     }
-    return `${blogNavigation(category)}<section class="journal-index"><header class="journal-index-heading"><div><span class="journal-kicker meta">A WORKING COLLECTION</span><h1>Blog<span>.</span></h1></div><p>Notes, experiments,<br>and things in the making.</p></header>${posts.length ? `<div class="blog-grid journal-grid">${posts.map(post => journalCard(post)).join('')}</div>` : `<div class="journal-empty"><span class="meta">PERSONAL</span><p>A little more to come.</p><span>Work in progress.</span></div>`}</section>`;
+    return `${blogNavigation(category)}<section class="journal-index"><header class="journal-index-heading journal-landing-heading"><div><span class="journal-kicker meta">A WORKING COLLECTION</span><h1>Blog / Documentation<span aria-hidden="true">.</span></h1></div><p>Notes, experiments,<br>and things in the making.</p></header>${posts.length ? `<div class="blog-grid journal-grid">${posts.map(post => journalCard(post)).join('')}</div>` : `<div class="journal-empty"><span class="meta">PERSONAL</span><p>A little more to come.</p><span>Work in progress.</span></div>`}</section>`;
   }
 
   function blogProjectPage(post) {
     const category = blogCategory(post.category);
-    return `${blogNavigation(category)}<section class="journal-index journal-project-index"><a class="journal-breadcrumb journal-project-back meta" href="/blog/?category=${category}">${backArrow} ${escape(post.category)} / PROJECTS</a><header class="journal-index-heading journal-project-heading"><div><span class="journal-kicker meta">PROJECT JOURNAL</span><h1>${escape(post.title)}<span aria-hidden="true">.</span></h1></div><p class="meta">${String(post.entries.length).padStart(2, '0')} POSTS</p></header><div class="blog-grid journal-grid journal-post-grid">${post.entries.map(entry => journalCard(post, entry)).join('')}</div></section>`;
+    const software = [...new Set(post.entries.flatMap(entry => entry.software || []))];
+    return `${blogNavigation(category)}<section class="journal-index journal-project-index"><a class="journal-breadcrumb journal-project-back meta" href="/blog/?category=${category}">${backArrow} ${escape(post.category)} / PROJECTS</a><header class="journal-index-heading journal-project-heading"><div><span class="journal-kicker meta">PROJECT JOURNAL</span><h1>${escape(post.title)}<span aria-hidden="true">.</span></h1></div><p class="meta">${String(post.entries.length).padStart(2, '0')} POSTS</p>${window.Vfx.softwareIcons(software)}</header><div class="blog-grid journal-grid journal-post-grid">${post.entries.map(entry => journalCard(post, entry)).join('')}</div></section>`;
   }
 
   function journalInline(content) {
@@ -324,7 +325,7 @@
       ? `<a class="journal-step journal-step-${direction}" href="${entryUrl(target)}" rel="${direction === 'previous' ? 'prev' : 'next'}"><span class="journal-step-label">${direction === 'previous' ? backArrow : arrow}<span>${direction === 'previous' ? 'Previous post' : 'Next post'}</span></span><span class="journal-step-title">${escape(journalPostTitle(post, target))}</span></a>`
       : `<button class="journal-step journal-step-${direction}" type="button" disabled><span class="journal-step-label">${direction === 'previous' ? backArrow : arrow}<span>${direction === 'previous' ? 'Previous post' : 'Next post'}</span></span><span class="journal-step-title">${direction === 'previous' ? 'You’re at the beginning' : 'More to come'}</span></button>`;
     const blocks = entry.blocks.map(journalBlock).join('');
-    return `${blogNavigation(category)}<section class="journal-reading"><article class="journal-article"><header class="journal-article-heading"><a class="journal-breadcrumb meta" href="/blog/${escape(post.id)}/">${backArrow} ${escape(post.category)} / ${escape(post.title)}</a><h1>${escape(entry.title || post.title)} <span class="journal-article-post-number">${journalPostNumber(post, entry)}</span></h1><div class="journal-byline"><span><span class="brand-dot" aria-hidden="true"></span>Tao Luo</span><div class="journal-byline-details">${entry.publishedAt ? `<span class="journal-publication">Published ${journalDate(entry)}</span>` : ''}<span class="meta">PROJECT JOURNAL</span></div></div></header><div class="journal-body">${blocks}</div><nav class="journal-pagination" aria-label="Journal posts">${step(previous, 'previous')}<a class="journal-return" href="/blog/${escape(post.id)}/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h4v4H3zM10 3h4v4h-4zM17 3h4v4h-4zM3 10h4v4H3zM10 10h4v4h-4zM17 10h4v4h-4zM3 17h4v4H3zM10 17h4v4h-4zM17 17h4v4h-4z"/></svg><span>Back</span></a>${step(next, 'next')}</nav></article></section>`;
+    return `${blogNavigation(category)}<section class="journal-reading"><article class="journal-article"><header class="journal-article-heading"><a class="journal-breadcrumb meta" href="/blog/${escape(post.id)}/">${backArrow} ${escape(post.category)} / ${escape(post.title)}</a><h1>${escape(entry.title || post.title)} <span class="journal-article-post-number">${journalPostNumber(post, entry)}</span></h1>${window.Vfx.softwareIcons(entry.software)}<div class="journal-byline"><span><span class="brand-dot" aria-hidden="true"></span>Tao Luo</span><div class="journal-byline-details">${entry.publishedAt ? `<span class="journal-publication">Published ${journalDate(entry)}</span>` : ''}<span class="meta">PROJECT JOURNAL</span></div></div></header><div class="journal-body">${blocks}</div><nav class="journal-pagination" aria-label="Journal posts">${step(previous, 'previous')}<a class="journal-return" href="/blog/${escape(post.id)}/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h4v4H3zM10 3h4v4h-4zM17 3h4v4h-4zM3 10h4v4H3zM10 10h4v4h-4zM17 10h4v4h-4zM3 17h4v4H3zM10 17h4v4h-4zM17 17h4v4h-4z"/></svg><span>Back</span></a>${step(next, 'next')}</nav></article></section>`;
   }
 
   function contactPage() {
@@ -449,7 +450,7 @@
     } else {
       const pages = { demo: demoPage, photography: photographyPage, blog: () => blogPage(blogCategory(routeUrl.searchParams.get('category'))), contact: contactPage };
       content = pages[section] ? pages[section]() : section ? null : homePage();
-      title = { demo: 'Demo reel', vfx: 'VFX', photography: 'Photography', about: 'About me', blog: 'Blog', contact: 'Contact' }[section] || '';
+      title = { demo: 'Demo reel', vfx: 'VFX', photography: 'Photography', about: 'About me', blog: 'Blog / Documentation', contact: 'Contact' }[section] || '';
     }
     if (!content) {
       content = `<section class="page-shell">${eyebrow('A SMALL DETOUR')}<h1 class="page-heading">Not here.</h1><p class="page-subtitle">This page couldn’t be found.</p><p><a class="text-link" href="/">BACK HOME ${arrow}</a></p></section>`;

@@ -54,6 +54,13 @@ for (const entry of [...data.projects, ...data.photographs, ...data.posts]) {
 }
 const journalIds = new Set();
 const projectIds = new Set();
+const softwareAssets = fs.readdirSync(path.join(root, 'assets/software')).filter(file => /\.(?:svg|png)$/.test(file));
+const softwareIds = new Set(softwareAssets.map(file => path.parse(file).name));
+function checkSoftware(ids) {
+  assert.ok(Array.isArray(ids) && ids.length, 'Software lists must contain at least one tool');
+  assert.equal(new Set(ids).size, ids.length, 'Duplicate software icon');
+  for (const id of ids) assert.ok(softwareIds.has(id), `Missing software icon: ${id}`);
+}
 for (const project of data.projects) {
   assert.match(project.id, /^[a-z0-9-]+$/, 'Invalid VFX project id');
   assert.ok(!projectIds.has(project.id), `Duplicate VFX project: ${project.id}`);
@@ -66,7 +73,7 @@ for (const project of data.projects) {
   }
   if (project.video) assert.ok(project.preview, `Missing hover preview: ${project.id}`);
   if (project.fullImage) assert.ok(fs.existsSync(path.join(root, 'assets/images', project.fullImage)), `Missing full-size image: ${project.id}`);
-  for (const id of project.software) assert.ok(fs.existsSync(path.join(root, 'assets/software', `${id}.${id === 'realityscan' ? 'png' : 'svg'}`)), `Missing software icon: ${id}`);
+  checkSoftware(project.software);
 }
 const checkJournalLink = href => {
   assert.match(href, /^(https:\/\/|\/(?!\/))/, `Invalid article link: ${href}`);
@@ -87,6 +94,7 @@ for (const post of data.posts) {
   const entryIds = new Set();
   const entryNumbers = new Set();
   for (const entry of post.entries) {
+    if (entry.software) checkSoftware(entry.software);
     const number = entry.number ?? post.entries.indexOf(entry) + 1;
     assert.ok(Number.isSafeInteger(number) && number > 0, `Invalid post number: ${entry.id}`);
     assert.ok(!entryNumbers.has(number), `Duplicate post number: ${number}`);

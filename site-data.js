@@ -228,6 +228,7 @@ window.PORTFOLIO = {
     { image: 'mist.jpg', title: 'Somewhere quiet', category: 'Nature', alt: 'A mountain valley with trees and a meadow' }
   ],
   blog: { defaultCategory: 'scad' },
+  legacyBlogIndexPaths: ['/blog/a-world-in-layers/', '/blog/finding-the-motion/', '/blog/outside-the-viewport/'],
   posts: [
     {
       "id": "star-trails",
@@ -239,6 +240,7 @@ window.PORTFOLIO = {
       "entries": [
         {
           "id": "a-fixed-camera",
+          "software": ["houdini", "unrealengine"],
           "number": 1,
           "title": "A Fixed Camera Under a Moving Sky",
           "publishedAt": "2026-11-30",
@@ -312,6 +314,7 @@ window.PORTFOLIO = {
         },
         {
           "id": "building-the-star-field",
+          "software": ["houdini", "unrealengine"],
           "number": 2,
           "title": "Choosing Which Stars to Keep",
           "publishedAt": "2026-11-30",
@@ -453,6 +456,7 @@ window.PORTFOLIO = {
         },
         {
           "id": "one-sky-in-two-applications",
+          "software": ["houdini", "unrealengine"],
           "number": 3,
           "title": "Getting the Same Sky into Unreal",
           "publishedAt": "2026-11-30",
@@ -575,6 +579,7 @@ window.PORTFOLIO = {
         },
         {
           "id": "growing-the-exposure",
+          "software": ["unrealengine"],
           "number": 4,
           "title": "Making the Shutter Stay Open",
           "publishedAt": "2026-11-30",
@@ -666,6 +671,7 @@ window.PORTFOLIO = {
         },
         {
           "id": "one-hour-in-ten-seconds",
+          "software": ["unrealengine"],
           "number": 5,
           "title": "One Hour of Sky in Ten Seconds",
           "publishedAt": "2026-11-30",
@@ -776,6 +782,7 @@ window.PORTFOLIO = {
       "entries": [
         {
           "id": "preparing-david",
+          "software": ["houdini", "karma"],
           "number": 1,
           "title": "Preparing David for the Dissolve",
           "publishedAt": "2026-11-30",
@@ -909,6 +916,7 @@ window.PORTFOLIO = {
         },
         {
           "id": "shaping-the-wind",
+          "software": ["houdini", "karma"],
           "number": 2,
           "title": "Shaping the Wind Around David",
           "publishedAt": "2026-11-30",
@@ -983,6 +991,7 @@ window.PORTFOLIO = {
         },
         {
           "id": "breaking-up-the-face",
+          "software": ["houdini", "karma"],
           "number": 3,
           "title": "Breaking Up the Face",
           "publishedAt": "2026-11-30",
@@ -1062,6 +1071,7 @@ window.PORTFOLIO = {
         },
         {
           "id": "falling-plaster-and-flying-petals",
+          "software": ["houdini", "karma"],
           "number": 4,
           "title": "Falling Plaster, Flying Petals",
           "publishedAt": "2026-11-30",
@@ -1200,6 +1210,7 @@ window.PORTFOLIO = {
       "entries": [
         {
           "id": "spacecraft-and-fragments",
+          "software": ["blender"],
           "aliases": [
             "post-005"
           ],
@@ -1350,6 +1361,7 @@ window.PORTFOLIO = {
         },
         {
           "id": "building-the-orbit",
+          "software": ["blender", "python"],
           "aliases": [
             "post-001",
             "post-002",
@@ -1562,6 +1574,7 @@ window.PORTFOLIO = {
         },
         {
           "id": "clouds-from-low-orbit",
+          "software": ["houdini", "karma", "blender"],
           "aliases": [
             "post-004",
             "post-006"
@@ -1719,6 +1732,7 @@ window.PORTFOLIO = {
         },
         {
           "id": "daylight-and-the-limb",
+          "software": ["houdini", "karma"],
           "aliases": [
             "post-007",
             "post-008"
@@ -1887,6 +1901,7 @@ window.PORTFOLIO = {
       entries: [
         {
           "id": "post-001",
+          "software": ["houdini"],
           "title": "Finding the Shape of the Burst",
           "publishedAt": "2026-10-25",
           "aliases": [
@@ -1998,6 +2013,7 @@ window.PORTFOLIO = {
         },
         {
           "id": "post-002",
+          "software": ["houdini"],
           "title": "Blocking Out the Burst in Pyro",
           "publishedAt": "2026-10-26",
           "image": "blog/magic-crystal-overload/post-002/pyrobakevolume1-poster.jpg",
@@ -2103,6 +2119,7 @@ window.PORTFOLIO = {
         },
         {
           "id": "post-003",
+          "software": ["houdini"],
           "title": "Building the Star Background",
           "publishedAt": "2026-10-31",
           "image": "blog/magic-crystal-overload/post-003/star-background.jpg",
@@ -2203,6 +2220,7 @@ window.PORTFOLIO = {
         },
         {
           "id": "post-005",
+          "software": ["houdini"],
           "title": "Folding the Blue Shell",
           "publishedAt": "2026-11-04",
           "image": "blog/magic-crystal-overload/post-005/v010-blue-layer.png",
@@ -2311,6 +2329,7 @@ window.PORTFOLIO = {
         },
         {
           "id": "post-006",
+          "software": ["houdini", "karma"],
           "title": "Light Inside the Crystal",
           "publishedAt": "2026-11-07",
           "image": "blog/magic-crystal-overload/post-006/crystal-detail.png",
@@ -2445,6 +2464,7 @@ window.PORTFOLIO = {
         },
         {
           "id": "post-007",
+          "software": ["houdini", "gaea", "sampler", "karma"],
           "title": "Building the Tower in Gray Stone",
           "publishedAt": "2026-11-08",
           "image": "blog/magic-crystal-overload/post-007/tower-terrain-wide-coursed-v003.jpg",
@@ -2583,6 +2603,7 @@ window.PORTFOLIO = {
         },
         {
           "id": "tower-environment-progress",
+          "software": ["houdini", "gaea", "karma"],
           "title": "Extending the Landscape Around the Tower",
           "publishedAt": "2026-11-10",
           "image": "blog/magic-crystal-overload/tower-environment-progress/tower-side-shadow-final.jpg",
@@ -2735,6 +2756,8 @@ window.PORTFOLIO = {
         },
         {
           "id": "quartz-micro-detail",
+          "software": ["houdini", "karma"],
+          "aliases": ["post-004"],
           "title": "Quartz at Close Range",
           "publishedAt": "2026-11-10",
           "image": "blog/magic-crystal-overload/quartz-micro-detail/layered-quartz-macro.jpg",
@@ -2802,6 +2825,7 @@ window.PORTFOLIO = {
         },
         {
           "id": "supernova-background-color",
+          "software": ["houdini", "karma"],
           "number": 9,
           "title": "The Finished Supernova",
           "publishedAt": "2026-11-15",

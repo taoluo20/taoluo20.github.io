@@ -40,7 +40,8 @@ function generatePages() {
     if (routes.has(route)) throw new Error(`Duplicate page route: ${route}`);
     routes.set(route, title + ' — Tao Luo');
   };
-  for (const [section, title] of [['demo', 'Demo'], ['vfx', 'VFX'], ['photography', 'Photography'], ['about', 'About me'], ['blog', 'Blog'], ['contact', 'Contact']]) add(`/${section}/`, title);
+  for (const [section, title] of [['demo', 'Demo'], ['vfx', 'VFX'], ['photography', 'Photography'], ['about', 'About me'], ['blog', 'Blog / Documentation'], ['contact', 'Contact']]) add(`/${section}/`, title);
+  for (const route of data.legacyBlogIndexPaths) add(route, 'Blog / Documentation');
   add('/about/zh/', '关于我');
   for (const reel of data.reels.categories) add(`/demo/${slug(reel.id)}/`, `${reel.title} - Demo`);
   for (const project of data.projects) add(`/vfx/${slug(project.id)}/`, project.title);
