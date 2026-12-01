@@ -1327,7 +1327,11 @@ window.PORTFOLIO = {
             },
             {
               "type": "paragraph",
-              "text": "I first tried shortening the life of detached pieces on the windward side. It cleared the floating scraps, but I wanted a larger piece to have weight before it disappeared. I let the original erosion run across the base and the head, and started a separate downward motion as soon as a patch lost its last connection."
+              "text": "I first tried shortening the life of the loose scraps. Watching the shot back, my eye stayed on the pale piece of brow above the nose. Even with petals blowing past it, the shot felt stalled while that piece hung in place and slowly disappeared. I wanted the eye to follow the brow down as the petals coming off its edge lifted up and to the right."
+            },
+            {
+              "type": "paragraph",
+              "text": "I kept the plaster still for as long as it had a connection to the base. Each frame, Houdini finds the connected pieces left by the erosion mask. Once a piece clears the ground-contact tolerance and meets a small minimum area, it starts falling on that frame. The area cutoff filters out tiny slivers. For a piece as large as the brow, the last connection breaking is the cue to move."
             },
             {
               "type": "mediaRow",
@@ -1352,7 +1356,7 @@ window.PORTFOLIO = {
             },
             {
               "type": "paragraph",
-              "text": "In the slower test the forehead piece seemed to hang for a beat. In the final motion I started it at 0.3g and raised the pull toward 0.8g as its remaining area shrank. A small turn was enough to catch light on a different edge. The piece keeps losing surface the whole way down."
+              "text": "I started the downward pull at 0.3g so there was time to recognize the shape of the brow as it came free. From there I used the fraction of its original surface area lost since release to bring the pull toward 0.8g and ease off the drag. As the pale shape gets smaller, it picks up speed. That gives the eye something to follow all the way into the last few petals. A slight turn catches the light on a fresh edge during the drop."
             },
             {
               "type": "image",
@@ -1360,7 +1364,7 @@ window.PORTFOLIO = {
               "width": 1215,
               "height": 863,
               "alt": "Houdini fragment motion branch with gravity, decreasing drag and a speed limit feeding the POP solver.",
-              "caption": "The fragment branch handles weight and drag. Wind acts on the airborne petals in their own POP network."
+              "caption": "The fragment branch measures the area left on each falling piece to drive its downward pull and drag. The airborne petals follow the wind in their own POP network."
             },
             {
               "type": "heading",
