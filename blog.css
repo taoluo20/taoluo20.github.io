@@ -135,6 +135,28 @@
 .journal-body:empty { min-height: clamp(160px,22vh,280px); }
 .journal-article-post-number { display: block; margin-top: 18px; color: var(--dim); font: 400 14px/1.6 'IBM Plex Mono',monospace; letter-spacing: .015em; }
 .journal-body>* { margin: 0 0 28px; }
+.journal-code {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--raised);
+}
+.journal-code figcaption {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--dim);
+  font: 400 0.875rem/1.5 'IBM Plex Mono', monospace;
+}
+.journal-code pre {
+  margin: 0;
+  padding: 16px;
+  overflow-x: auto;
+  color: var(--ink);
+  font: 400 0.875rem/1.65 'IBM Plex Mono', monospace;
+  tab-size: 4;
+}
+.journal-code pre:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.journal-code code { font: inherit; }
 .journal-body ul { padding-left: 1.5em; list-style: disc; color: var(--journal-body); }
 .journal-body li+li { margin-top: 10px; }
 .journal-table-wrap { width: 100%; overflow-x: auto; }

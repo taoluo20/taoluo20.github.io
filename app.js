@@ -288,6 +288,9 @@
 
   function journalBlock(block, index) {
     if (block.type === 'mediaRow') return `<div class="journal-media-row">${(block.items || []).map((item, itemIndex) => journalBlock(item, `${index}-${itemIndex}`)).join('')}</div>`;
+    if (block.type === 'code') {
+      return `<figure class="journal-code"><figcaption id="journal-code-${index}">${escape(block.label)}</figcaption><pre tabindex="0" role="region" aria-labelledby="journal-code-${index}"><code>${escape(block.code)}</code></pre></figure>`;
+    }
     if (block.type === 'heading') return `<h2>${escape(block.text)}</h2>`;
     if (block.type === 'paragraph') return `<p>${journalInline(block.children || block.text)}</p>`;
     if (block.type === 'list') return `<ul>${block.items.map(item => `<li>${journalInline(item)}</li>`).join('')}</ul>`;
