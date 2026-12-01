@@ -1330,33 +1330,53 @@ window.PORTFOLIO = {
               "text": "I first tried shortening the life of the loose scraps. Watching the shot back, my eye stayed on the pale piece of brow above the nose. Even with petals blowing past it, the shot felt stalled while that piece hung in place and slowly disappeared. I wanted the eye to follow the brow down as the petals coming off its edge lifted up and to the right."
             },
             {
+              "type": "video",
+              "src": "/assets/videos/blog/petal-dissolve/fall-comparison-2s.mp4",
+              "poster": "blog/petal-dissolve/fall-comparison-2s.webp",
+              "width": 1760,
+              "height": 888,
+              "title": "David’s plaster erosion with the fall switched off and on, frames 42–89",
+              "caption": "The plaster erodes in place on the left. On the right, the same brow comes loose and drops. I hid the petals in both renders so you can follow the lower edge of the brow against the neck. Both sides show frames 42–89 at 24 fps.",
+              "size": "wide"
+            },
+            {
               "type": "paragraph",
-              "text": "I kept the plaster still for as long as it had a connection to the base. Each frame, Houdini finds the connected pieces left by the erosion mask. Once a piece clears the ground-contact tolerance and meets a small minimum area, it starts falling on that frame. The area cutoff filters out tiny slivers. For a piece as large as the brow, the last connection breaking is the cue to move."
+              "text": "After each erosion step, I measured the area and lowest point of every connected piece in Houdini. A piece that reached within 0.025 scene units of the floor was still supported. I filtered out slivers below 0.00001 square scene units and let the other pieces fall on the frame they broke free."
+            },
+            {
+              "type": "video",
+              "src": "/assets/videos/blog/petal-dissolve/fragment-maps-2s.mp4",
+              "poster": "blog/petal-dissolve/fragment-maps-2s.webp",
+              "width": 1760,
+              "height": 888,
+              "title": "Fragment IDs and applied downward pull, frames 42–89",
+              "caption": "On the left, each released piece keeps its color even if it splits again. On the right, supported plaster stays white at 0g. A piece turns yellow at release (0.30g), then orange and red as it loses area. The scale shows the downward pull I applied before drag and contact.",
+              "size": "wide"
+            },
+            {
+              "type": "paragraph",
+              "text": "I started the pull at 0.30g so there was time to recognize the brow as it came free. As erosion ate into it, I increased the pull toward 0.80g and eased off the drag. By the time the brow was down to a few chips, my eye was already following their downward motion through the stream of petals."
             },
             {
               "type": "mediaRow",
               "items": [
                 {
                   "type": "image",
-                  "image": "blog/petal-dissolve/delayed-fall.webp",
-                  "width": 691,
-                  "height": 607,
-                  "alt": "The separated piece of forehead sits higher over the remaining neck in the first fall test.",
-                  "caption": "A short delay and a gentler initial drop."
+                  "image": "blog/petal-dissolve/fragment-ids-frame-66.webp",
+                  "width": 880,
+                  "height": 800,
+                  "alt": "Frame 66. The brow fragment is turquoise, a smaller neighboring fragment is lime green, and the supported plaster is white.",
+                  "caption": "Frame 66 · The turquoise brow came free on frame 64 with 7.7% of the intact cast’s surface area. The small lime piece releases here with 1.1%. Both started at 0.30g."
                 },
                 {
                   "type": "image",
-                  "image": "blog/petal-dissolve/immediate-fall.webp",
-                  "width": 691,
-                  "height": 607,
-                  "alt": "At the same time the forehead piece has descended farther, with the same eroded outline.",
-                  "caption": "Immediate release, shown at the same frame with the petals hidden."
+                  "image": "blog/petal-dissolve/fragment-pull-frame-84.webp",
+                  "width": 880,
+                  "height": 800,
+                  "alt": "Frame 84. The remnants of the brow have descended and turned deep orange-red on the applied-gravity scale.",
+                  "caption": "Frame 84 · The brow has about 11% of its own release area left. Its pull has reached 0.76g. I used the fraction each piece lost so the same timing rule could work for a broad piece of forehead and a small chip."
                 }
               ]
-            },
-            {
-              "type": "paragraph",
-              "text": "I started the downward pull at 0.3g so there was time to recognize the shape of the brow as it came free. From there I used the fraction of its original surface area lost since release to bring the pull toward 0.8g and ease off the drag. As the pale shape gets smaller, it picks up speed. That gives the eye something to follow all the way into the last few petals. A slight turn catches the light on a fresh edge during the drop."
             },
             {
               "type": "image",
@@ -1364,7 +1384,7 @@ window.PORTFOLIO = {
               "width": 1215,
               "height": 863,
               "alt": "Houdini fragment motion branch with gravity, decreasing drag and a speed limit feeding the POP solver.",
-              "caption": "The fragment branch measures the area left on each falling piece to drive its downward pull and drag. The airborne petals follow the wind in their own POP network."
+              "caption": "In the fragment branch I raise the fraction of area lost since release to the power 0.7. I use that value to blend from 0.30g to 0.80g. A slight turn catches the light on the broken edge during the drop. The airborne petals follow the wind in their own POP network."
             },
             {
               "type": "heading",
