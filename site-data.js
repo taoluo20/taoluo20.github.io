@@ -230,6 +230,477 @@ window.PORTFOLIO = {
   blog: { defaultCategory: 'scad' },
   posts: [
     {
+      "id": "petal-dissolve",
+      "title": "Petal Dissolve",
+      "category": "SCAD",
+      "image": "blog/petal-dissolve/finished-shot.webp",
+      "imageAlt": "An opening crosses David’s brow as red petals rise from the dissolving head.",
+      "excerpt": "I started with a rose shedding petals and ended with a plaster portrait coming apart in the wind. These studies follow the release edge, the wind, the shape of the openings and the weight of the falling pieces.",
+      "entries": [
+        {
+          "id": "where-the-petals-start",
+          "number": 1,
+          "title": "Where the Petals Start",
+          "publishedAt": "2026-11-30",
+          "image": "blog/petal-dissolve/rose-study.webp",
+          "imageAlt": "Red petals lift from the top of a rose above a gray landscape.",
+          "excerpt": "A moving cut on a rose let me line up the first petal with the surface it came from.",
+          "blocks": [
+            {
+              "type": "video",
+              "src": "/assets/videos/blog/petal-dissolve/rose-study.mp4",
+              "poster": "blog/petal-dissolve/rose-study.webp",
+              "width": 1920,
+              "height": 1080,
+              "title": "Rose disintegration study in Houdini",
+              "caption": "The original rose study. The upper petals lift into the wind while the leaves and stem are still standing.",
+              "size": "wide"
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "I started this shot in Deborah Fowler’s Houdini class. After watching "
+                },
+                {
+                  "text": "Giuseppe Flora’s Gommage FX tutorial",
+                  "href": "https://www.sidefx.com/tutorials/how-to-create-a-gommage-fx/"
+                },
+                {
+                  "text": ", I wanted to see whether I could follow a rose petal from the flower into the air. The first thing I needed to get right was where it appeared."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "Releasing the cut edge"
+            },
+            {
+              "type": "paragraph",
+              "text": "I moved a horizontal Clip plane down through the rose, from the bloom toward the stem. I scattered points on the surface and inside a volume made from the rose. As the plane reached those points, they became particle sources. The part of the flower I could still see and the red trail leaving it shared an edge."
+            },
+            {
+              "type": "mediaRow",
+              "items": [
+                {
+                  "type": "image",
+                  "image": "blog/petal-dissolve/rose-edge.webp",
+                  "width": 700,
+                  "height": 500,
+                  "alt": "Close view of the red bloom shedding fine pieces along its top edge.",
+                  "caption": "The cut reaches the bloom."
+                },
+                {
+                  "type": "image",
+                  "image": "blog/petal-dissolve/rose-trail.webp",
+                  "width": 700,
+                  "height": 500,
+                  "alt": "The stem and leaves remain under a rising trail of red pieces.",
+                  "caption": "A little later, the red trail has cleared the leaves."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "Giving each petal its own last frame"
+            },
+            {
+              "type": "paragraph",
+              "text": "I used SideFX Labs Tree Simple Leaf for the small shapes and copied one onto each simulated point. Each point carried its own starting orientation, spin axis and spin speed. For the dust pass I used POP Group to select each petal on the last simulation step of its life. POP Replicate replaced it with twelve smaller particles that inherited its motion. That let dust peel off the trail while younger petals were still turning."
+            },
+            {
+              "type": "heading",
+              "text": "Taking the plane out of the shot"
+            },
+            {
+              "type": "mediaRow",
+              "items": [
+                {
+                  "type": "image",
+                  "image": "blog/petal-dissolve/sphere-front.webp",
+                  "width": 1280,
+                  "height": 720,
+                  "alt": "One side of a pale sphere recedes behind a stream of red particles.",
+                  "caption": "A growth front crossing the sphere."
+                },
+                {
+                  "type": "image",
+                  "image": "blog/petal-dissolve/sphere-trail.webp",
+                  "width": 1280,
+                  "height": 720,
+                  "alt": "A curved strip of the sphere is surrounded by a tall ribbon of particles.",
+                  "caption": "Later in the same test, a curved sliver of surface remains."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "On a plain sphere I tried a mask that spread between neighboring points. Noise delayed parts of the advancing edge. The clean silhouette made it easier to see where the surface was holding together, an issue that became much more visible once I put the effect on a face."
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Rose model by "
+                },
+                {
+                  "text": "Heliona",
+                  "href": "https://sketchfab.com/3d-models/rose-6281bf3703584323bb4d8326f1f1b59d"
+                },
+                {
+                  "text": ", used and modified for the dissolve under "
+                },
+                {
+                  "text": "CC BY 4.0",
+                  "href": "https://creativecommons.org/licenses/by/4.0/"
+                },
+                {
+                  "text": ". Lighting reference used in the rose study: "
+                },
+                {
+                  "text": "Qwantani Night (Pure Sky), Greg Zaal and Jarod Guest / Poly Haven",
+                  "href": "https://polyhaven.com/a/qwantani_night_puresky"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shaping-the-wind",
+          "number": 2,
+          "title": "Shaping the Wind Around David",
+          "publishedAt": "2026-11-30",
+          "image": "blog/petal-dissolve/wind-study.webp",
+          "imageAlt": "Red petals stream past the curls and cheek of a pale plaster head.",
+          "excerpt": "A cast of David gave the wind a familiar silhouette to work against. I compared petal shapes, density and the path of the plume.",
+          "blocks": [
+            {
+              "type": "video",
+              "src": "/assets/videos/blog/petal-dissolve/petals-in-the-wind.mp4",
+              "poster": "blog/petal-dissolve/wind-study.webp",
+              "width": 1280,
+              "height": 720,
+              "title": "Early David study with the turning petal wind",
+              "caption": "The four-second wind study. The head stays still while the plume lifts away from the hair and passes the cheek.",
+              "size": "wide"
+            },
+            {
+              "type": "heading",
+              "text": "A face to read through the petals"
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "I used "
+                },
+                {
+                  "text": "SMK’s scan of the Head of David",
+                  "href": "https://open.smk.dk/artwork/image/KAS2232"
+                },
+                {
+                  "text": ", an 1890 plaster cast after Michelangelo from the Royal Cast Collection. I kept the pale surface, gray studio and a fixed camera. Against that setup I could tell immediately whether the red particles were tracing the brow or covering it."
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "image": "blog/petal-dissolve/plaster-cast.webp",
+              "width": 1600,
+              "height": 900,
+              "alt": "Intact plaster head of David on a softly lit studio floor.",
+              "caption": "The intact cast in the shot. The hair, brow and neck give me three landmarks for judging the release."
+            },
+            {
+              "type": "heading",
+              "text": "How large should a petal look?"
+            },
+            {
+              "type": "image",
+              "image": "blog/petal-dissolve/rose-prototypes.webp",
+              "width": 1280,
+              "height": 600,
+              "alt": "Four red petal prototypes arranged from broad, open forms to narrow, folded ones.",
+              "caption": "A separate shape study with broader rose petals, shown under studio lighting."
+            },
+            {
+              "type": "paragraph",
+              "text": "I tried broader, folded petals and compared larger petals against a denser stream of small ones. I kept the slim Labs shape from the rose exercise. When it turns edge-on it almost disappears, then opens into a red fleck again. I could add density that way and still leave openings through which to see the sculpture."
+            },
+            {
+              "type": "heading",
+              "text": "Putting a turn in the wind"
+            },
+            {
+              "type": "mediaRow",
+              "items": [
+                {
+                  "type": "image",
+                  "image": "blog/petal-dissolve/first-wind.webp",
+                  "width": 1300,
+                  "height": 731,
+                  "alt": "A thin, dispersed spray of petals beside the head.",
+                  "caption": "Earlier wind and a lighter emission."
+                },
+                {
+                  "type": "image",
+                  "image": "blog/petal-dissolve/turning-wind.webp",
+                  "width": 1300,
+                  "height": 731,
+                  "alt": "A denser red plume rising and curling to the side of the same head.",
+                  "caption": "The same frame with the turning wind and more petals."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "My first wind pushed too straight across the frame. I brought over the animated POP Wind from my character study. Its direction changes over time and two gusts bunch the petals together, then open up the stream. I kept the tumble downstream of the wind so a petal could turn while its path followed the gust."
+            },
+            {
+              "type": "image",
+              "image": "blog/petal-dissolve/wind-network.webp",
+              "width": 1010,
+              "height": 863,
+              "alt": "Houdini POP network showing the release source, drifting wind and petal tumble feeding the solver.",
+              "caption": "The active wind and spin branch in Houdini."
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Scan credit: "
+                },
+                {
+                  "text": "SMK – National Gallery of Denmark, KAS2232",
+                  "href": "https://open.smk.dk/artwork/image/KAS2232"
+                },
+                {
+                  "text": " · "
+                },
+                {
+                  "text": "Public Domain Mark",
+                  "href": "https://creativecommons.org/publicdomain/mark/1.0/"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "breaking-up-the-face",
+          "number": 3,
+          "title": "Breaking Up the Face",
+          "publishedAt": "2026-11-30",
+          "image": "blog/petal-dissolve/surface-openings.webp",
+          "imageAlt": "A clean geometry render shows a long gap cut through the plaster brow, with no airborne petals.",
+          "excerpt": "Thirty-six starting points were still making round holes. I changed when each one opened and which way it spread.",
+          "blocks": [
+            {
+              "type": "video",
+              "src": "/assets/videos/blog/petal-dissolve/opening-the-surface.mp4",
+              "poster": "blog/petal-dissolve/surface-study.webp",
+              "width": 1280,
+              "height": 720,
+              "title": "David study with staggered, directional surface erosion",
+              "caption": "In this study the hair starts to open while part of the brow still holds. The gaps meet above the nose.",
+              "size": "wide"
+            },
+            {
+              "type": "heading",
+              "text": "Why the holes looked too regular"
+            },
+            {
+              "type": "paragraph",
+              "text": "I liked seeing several openings at once, but they were all growing like circles. Once two or three appeared across the forehead, I could predict the shape of the next one. I hid the petals to look at the edges of the plaster on their own."
+            },
+            {
+              "type": "mediaRow",
+              "items": [
+                {
+                  "type": "image",
+                  "image": "blog/petal-dissolve/shared-front.webp",
+                  "width": 605,
+                  "height": 648,
+                  "alt": "Small, separate openings dot the forehead and eye of the earlier head.",
+                  "caption": "Earlier spread, with the petals hidden."
+                },
+                {
+                  "type": "image",
+                  "image": "blog/petal-dissolve/staggered-front.webp",
+                  "width": 605,
+                  "height": 648,
+                  "alt": "A long gap crosses the brow while the cheek and lower face remain connected.",
+                  "caption": "Directional spread at the same frame, camera and crop."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "A start time and a direction for each opening"
+            },
+            {
+              "type": "paragraph",
+              "text": "I kept the 36 scattered origins. Each one got a start offset, a slightly different speed and a direction lying along the surface. In the Houdini wrangle I measured distance along and across that direction separately. Stretching one axis let a gap travel across the brow before it ate as far down the cheek. A little spatial noise broke up the outline."
+            },
+            {
+              "type": "code",
+              "label": "VEX · distance from one origin",
+              "code": "float along = dot(delta, axis) / stretch;\nfloat across = dot(delta, side) * sqrt(stretch);\nfloat depth = dot(delta, n) * 1.2;\nfloat distance = length(set(along, across, depth));"
+            },
+            {
+              "type": "paragraph",
+              "text": "For each surface point, I compared the arrival times from all the origins and kept the earliest. When two openings met, they could share an edge. I used the resulting order to spread the release over the shot so that the face still had a silhouette halfway through."
+            },
+            {
+              "type": "image",
+              "image": "blog/petal-dissolve/arrival-network.webp",
+              "width": 945,
+              "height": 882,
+              "alt": "Two Houdini branches bring the surface normals and randomized origins into the arrival calculation and release ordering.",
+              "caption": "Selected nodes from the surface network. The sculpture normals enter from the left, and the scatter points supply timing and direction from the right."
+            },
+            {
+              "type": "paragraph",
+              "text": "This solved the pattern across the face. It also exposed another problem: once a strip of forehead lost its last connection to the head, I could see it hanging in the air while the mask kept eating into it."
+            }
+          ]
+        },
+        {
+          "id": "falling-plaster-and-flying-petals",
+          "number": 4,
+          "title": "Falling Plaster, Flying Petals",
+          "publishedAt": "2026-11-30",
+          "image": "blog/petal-dissolve/fall-and-petals.webp",
+          "imageAlt": "Separate pieces of plaster descend through a dense red plume coming off the sculpture.",
+          "excerpt": "Detached plaster falls while its edges continue to erode. The petals leave those moving edges, then take the wind.",
+          "blocks": [
+            {
+              "type": "video",
+              "src": "/assets/videos/vfx/petal-dissolve-david-extra-spin-1080p.mp4",
+              "poster": "blog/petal-dissolve/finished-shot.webp",
+              "width": 1920,
+              "height": 1080,
+              "title": "Petal Dissolve, finished six-second shot",
+              "caption": "Follow the pale piece from the brow as it drops. The petals leaving it turn up and away to the right.",
+              "size": "wide"
+            },
+            {
+              "type": "heading",
+              "text": "The moment the plaster lets go"
+            },
+            {
+              "type": "paragraph",
+              "text": "I first tried shortening the life of detached pieces on the windward side. It cleared the floating scraps, but I wanted a larger piece to have weight before it disappeared. I let the original erosion run across the base and the head, and started a separate downward motion as soon as a patch lost its last connection."
+            },
+            {
+              "type": "mediaRow",
+              "items": [
+                {
+                  "type": "image",
+                  "image": "blog/petal-dissolve/delayed-fall.webp",
+                  "width": 691,
+                  "height": 607,
+                  "alt": "The separated piece of forehead sits higher over the remaining neck in the first fall test.",
+                  "caption": "A short delay and a gentler initial drop."
+                },
+                {
+                  "type": "image",
+                  "image": "blog/petal-dissolve/immediate-fall.webp",
+                  "width": 691,
+                  "height": 607,
+                  "alt": "At the same time the forehead piece has descended farther, with the same eroded outline.",
+                  "caption": "Immediate release, shown at the same frame with the petals hidden."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "In the slower test the forehead piece seemed to hang for a beat. In the final motion I started it at 0.3g and raised the pull toward 0.8g as its remaining area shrank. A small turn was enough to catch light on a different edge. The piece keeps losing surface the whole way down."
+            },
+            {
+              "type": "image",
+              "image": "blog/petal-dissolve/fall-network.webp",
+              "width": 1215,
+              "height": 863,
+              "alt": "Houdini fragment motion branch with gravity, decreasing drag and a speed limit feeding the POP solver.",
+              "caption": "The fragment branch handles weight and drag. Wind acts on the airborne petals in their own POP network."
+            },
+            {
+              "type": "heading",
+              "text": "Emitting from the moving edge"
+            },
+            {
+              "type": "mediaRow",
+              "items": [
+                {
+                  "type": "image",
+                  "image": "blog/petal-dissolve/fall-geometry.webp",
+                  "width": 1500,
+                  "height": 844,
+                  "alt": "Only the remaining pieces of plaster are visible above the gray floor.",
+                  "caption": "With petal instances hidden, the gaps between the falling pieces are visible."
+                },
+                {
+                  "type": "image",
+                  "image": "blog/petal-dissolve/fall-and-petals.webp",
+                  "width": 1500,
+                  "height": 844,
+                  "alt": "The same plaster fragments sit inside a plume of red petals.",
+                  "caption": "The same camera and frame with petals visible."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "I kept the ID of each original face as the surface eroded. That let a newly separated piece inherit its motion even if it split again. When a petal was due to be born, I took its position from that face on the moving fragment. Otherwise petals could still appear at forehead height after their source had dropped."
+            },
+            {
+              "type": "heading",
+              "text": "Letting the plume clear"
+            },
+            {
+              "type": "image",
+              "image": "blog/petal-dissolve/last-petals.webp",
+              "width": 1600,
+              "height": 900,
+              "alt": "A sparse trail of red petals leaves the upper right of the gray studio.",
+              "caption": "Late in the shot, the head has cleared and only the last gust is visible."
+            },
+            {
+              "type": "paragraph",
+              "text": "I tried a longer cut to give the wind time to turn, then settled on six seconds. Individual petals live between 0.8 and 2.1 seconds, so a few keep drifting after the body is gone. I mixed one darker petal with every two original red ones. A directional opacity fade in MaterialX breaks up each petal near the end of its life."
+            },
+            {
+              "type": "image",
+              "image": "blog/petal-dissolve/studio-gradient.webp",
+              "width": 1520,
+              "height": 414,
+              "alt": "Matching studio-background crops show visible steps in the earlier export and a smoother gradient in the revised one.",
+              "caption": "Once the plume cleared, banding in the gray background was easy to see. These are matching crops from the two video exports."
+            },
+            {
+              "type": "paragraph",
+              "text": "I kept the studio lights and checked the last frames against the linear Karma render. The gradient stepped more visibly after video conversion. Keeping higher precision through the conversion and adding dither at the final 8-bit step softened those bands in the finished shot."
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Watch Petal Dissolve in the VFX portfolio",
+                  "href": "/vfx/petal-dissolve/"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "orbital-debris",
       "title": "Orbital Debris",
       "category": "SCAD",
