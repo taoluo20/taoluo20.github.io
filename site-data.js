@@ -381,6 +381,32 @@ window.PORTFOLIO = {
             },
             {
               "type": "heading",
+              "text": "From a Hipparcos row to a point on the dome"
+            },
+            {
+              "type": "paragraph",
+              "text": "I used Polaris and Vega to check the first conversion. Right ascension runs around the equator, from +X toward +Z in my Houdini scene. Declination is the angle above or below that plane, with north on +Y. I converted the angles to radians and used them to build a unit vector. Scaling that vector by the dome radius placed a point along the same line of sight. I set the radius to 100 scene units for this sky."
+            },
+            {
+              "type": "image",
+              "image": "blog/star-trails/catalog-rays-to-dome.webp",
+              "width": 1320,
+              "height": 850,
+              "alt": "An outside view of the equatorial dome. Rays from the observer meet Polaris near the north pole and Vega lower on the sphere. The two original Hipparcos records appear beside them.",
+              "caption": "The table shows the original Hipparcos positions. The dots use the directions advanced to 2016. Polaris lies less than a degree from celestial north. Vega lies about 39° above the equator. I drew both rays from the center so the difference in declination is visible.",
+              "size": "wide"
+            },
+            {
+              "type": "code",
+              "label": "Equatorial dome · Houdini uses Y for celestial north",
+              "code": "α = right ascension in radians\nδ = declination in radians\ndirection = (cos(δ) cos(α), sin(δ), cos(δ) sin(α))\nP = dome_radius × direction"
+            },
+            {
+              "type": "paragraph",
+              "text": "For Polaris, CATALOG_POINTS gives the 2016 direction (0.01013, 0.99992, 0.00790) in Houdini XYZ. On this equatorial dome of radius 100 that puts it near (1.01, 99.99, 0.79). Vega comes from a brighter record but sits at the same radius. I kept magnitude and color on the point to control the light it would put into the map."
+            },
+            {
+              "type": "heading",
               "text": "Counting stars and sizing them"
             },
             {
@@ -496,7 +522,7 @@ window.PORTFOLIO = {
             },
             {
               "type": "paragraph",
-              "text": "I liked being able to see the entire sky at once in Houdini. On a flat atlas I could follow the dense band across the full field. From inside the dome I could check what the same stars looked like through a camera. I kept both views attached to the same source, so changing a star’s size or color carried through to both."
+              "text": "On TOPCTRL’s Main tab I switched Viewport Layout to Editable Points to inspect the catalog, Dome to look around from the observer’s position, and All-Sky Atlas to see the full field at once. On the dome, CANONICAL_LATLONG_UV assigns spherical UVs and INWARD_SURFACE reverses the faces for the inside view. The live dome preview takes the observer’s latitude and sidereal time into account. For the export I kept the stars in a celestial frame so I could set the observer again in Unreal."
             },
             {
               "type": "image",
@@ -508,7 +534,42 @@ window.PORTFOLIO = {
             },
             {
               "type": "heading",
-              "text": "Writing a direction into the EXR"
+              "text": "Unwrapping the dome into a 2:1 HDRI"
+            },
+            {
+              "type": "paragraph",
+              "text": "Under Environment → Coordinates / Observer, I set Sky Frame to Galactic and Sky Yaw to 0°. I wanted the Milky Way’s equator to run along the middle of the map. I took each Y-up equatorial direction from the catalog, reordered it into astronomical XYZ, rotated it into Galactic coordinates, and put Galactic north on +Y. Polaris is close to the equatorial pole, but in this frame its latitude is only +26.46°. That is why it ends up partway down the texture."
+            },
+            {
+              "type": "video",
+              "size": "wide",
+              "src": "/assets/videos/blog/star-trails/dome-to-latlong.mp4",
+              "poster": "blog/star-trails/dome-to-latlong.webp",
+              "width": 1536,
+              "height": 918,
+              "title": "Polaris and Vega from the Galactic dome to their pixels on the published star map",
+              "caption": "I plotted the 8,894 catalog stars at magnitude 6.5 or brighter to make the unfolding readable. The grid opens along the ±180° meridian. The last frame shows the actual magnitude-nine EXR with all 130,441 stars. The rings follow the same two catalog IDs throughout."
+            },
+            {
+              "type": "paragraph",
+              "text": "One trip around the dome covers 360° of longitude. From north pole to south pole is 180° of latitude. I gave a degree the same number of pixels along either image axis, so a 4,096-pixel width gave me 2,048 rows. Longitude zero sits in the middle column, and the first and last columns meet behind it. Houdini’s V increases upward. When writing EXR rows I flipped V so Galactic north lands at the top."
+            },
+            {
+              "type": "code",
+              "label": "Canonical LatLong · Houdini bake and Unreal lookup in normalized image coordinates",
+              "code": "// Houdini: h is a Galactic direction, Y up.\nU = frac(0.5 + atan2(h.z, h.x) / (2*pi))\nV = 0.5 - asin(h.y) / pi\n\n// Unreal: g is the same direction in XYZ, Z up.\nU = frac(0.5 + atan2(g.y, g.x) / (2*pi))\nV = acos(clamp(g.z, -1, 1)) / pi"
+            },
+            {
+              "type": "paragraph",
+              "text": "The bake reads uv, bake_emission and angular_diameter_deg from OUT_STARS. Each direction gives a subpixel center. I spread the point’s linear RGB across nearby pixels using its angular width, then added its contribution to the image. Near a pole I widened the footprint across columns to cover the same angle on the sky. If it crossed the seam, the extra samples wrapped around to the other edge."
+            },
+            {
+              "type": "image",
+              "image": "blog/star-trails/houdini-export-controls.webp",
+              "width": 619,
+              "height": 261,
+              "alt": "Houdini TOPCTRL Export / UE tab showing the 4K preset, atlas width 4096 and Publish Layers to UE button.",
+              "caption": "On TOPCTRL → Export / UE, I chose 4K under Sky Texture Resolution, checked Atlas Width and Bake Directory, then clicked Publish Layers to UE."
             },
             {
               "type": "image",
@@ -528,16 +589,7 @@ window.PORTFOLIO = {
             },
             {
               "type": "paragraph",
-              "text": "The catalog gives right ascension α and declination δ. In Houdini I put celestial north on +Y, so the unit direction is (cos δ cos α, sin δ, cos δ sin α). For the published sky I reordered that vector into standard equatorial XYZ, applied the equatorial-to-Galactic rotation matrix, then put Galactic north back on Houdini’s +Y. That last direction is what I wrote to the panorama."
-            },
-            {
-              "type": "code",
-              "label": "Canonical LatLong · Houdini bake and Unreal lookup in normalized image coordinates",
-              "code": "// Houdini: h is a Galactic direction, Y up.\nU = frac(0.5 + atan2(h.z, h.x) / (2*pi))\nV = 0.5 - asin(h.y) / pi\n\n// Unreal: g is the same direction in XYZ, Z up.\nU = frac(0.5 + atan2(g.y, g.x) / (2*pi))\nV = acos(clamp(g.z, -1, 1)) / pi"
-            },
-            {
-              "type": "paragraph",
-              "text": "V here is measured down from the top of the EXR. Galactic longitude zero lands halfway across the image. The two edges meet at ±180°, and Galactic north is at the top. On export I added the half-turn to U and inverted Houdini’s upward V when writing the rows. In Unreal I used Canonical LatLong, zero longitude offset and both flip switches off."
+              "text": "I wrote three floating-point RGB channels. In this star EXR the brightest channel reaches about 196, so there is headroom to change exposure after import. The enlarged viewport points and preview exposure stay in Houdini. I lifted the exposure for the two atlas images above so their faint stars would still be visible at page size."
             },
             {
               "type": "heading",
@@ -570,7 +622,67 @@ window.PORTFOLIO = {
             },
             {
               "type": "paragraph",
-              "text": "Polaris gave me a way to catch a flipped axis that a pretty star field could hide. I followed its Hipparcos record through the bake and independently projected it through the shot camera. The star’s core peaks at the predicted EXR pixel. In the opening render the brightest pixel in its core is two pixels left and one up from the prediction. The pole sits five degrees below the lens axis, just where the short inner arcs gather."
+              "text": "I checked the brightest pixel in each core against the calculated address. Polaris lands at column 3450, row 722. Vega lands at column 2815, row 805. Both matched the original EXR exactly, counting from zero. In the opening Unreal render, Polaris peaks two pixels left and one up from my camera prediction. The pole sits five degrees below the lens axis, where the shortest arcs gather."
+            },
+            {
+              "type": "heading",
+              "text": "What Houdini writes and Unreal reads"
+            },
+            {
+              "type": "paragraph",
+              "text": "I wanted to change the stars in Houdini without rebuilding the Unreal material by hand. Publish Layers to UE writes the EXRs first, then saves a manifest for that bake. As the last step it replaces latest.json with a complete copy of the manifest. That order keeps the editor from picking up a new sky while one of its textures is still being written. For this shot I could also select the magnitude-nine gradient manifest directly."
+            },
+            {
+              "type": "code",
+              "label": "Magnitude-nine gradient manifest · selected fields, filenames shown without folders",
+              "code": "{\n  \"schema\": \"aster.sky.v062\",\n  \"publish_id\": \"comparison_20261010_mag9_gradient\",\n  \"source_frame\": \"Galactic\",\n  \"projection\": \"Canonical LatLong\",\n  \"point_count\": 130441,\n  \"files\": {\n    \"stars\": \"stars.exr\",\n    \"galaxy\": \"black.exr\",\n    \"deep\": \"black.exr\",\n    \"background\": \"gradient.exr\"\n  }\n}"
+            },
+            {
+              "type": "paragraph",
+              "text": "In the Aster panel’s Background tab, I chose the Houdini bake manifest and clicked Sync Houdini v06.2 Layers. The bridge accepts Galactic or Equatorial skies for this rotating level. A Local horizon bake already has the observer and time built into its pixels. Once the frame and schema pass, the bridge imports each texture slot, binds it to the dome material instance, and reads the observer latitude and sidereal hours from settings. I kept the texture offset at zero and both flips off."
+            },
+            {
+              "type": "image",
+              "image": "blog/star-trails/ue-manifest-control.webp",
+              "width": 1092,
+              "height": 127,
+              "alt": "The Houdini bake manifest field and Sync Houdini v06.2 Layers button in the Unreal panel.",
+              "caption": "The manifest field selects the bake. Sync reads its texture paths and coordinate settings together."
+            },
+            {
+              "type": "table",
+              "caption": "How the four file entries reach the Unreal material in this shot",
+              "headers": [
+                "JSON file entry",
+                "Material input",
+                "What I see"
+              ],
+              "rows": [
+                [
+                  "stars",
+                  "SkyTexture",
+                  "The catalog points that accumulate into trails."
+                ],
+                [
+                  "galaxy",
+                  "BackgroundTexture",
+                  "Broad celestial light. This shot uses a black EXR in that slot."
+                ],
+                [
+                  "deep",
+                  "DeepTexture",
+                  "Fine deep-sky detail. It uses the same black EXR here."
+                ],
+                [
+                  "background",
+                  "LocalTexture",
+                  "The blue gradient stays fixed to the observer’s horizon."
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "With auto-sync enabled, the bridge watches the publish ID while the Aster level is open and Movie Render Queue is idle. After applying the textures it writes the active manifest and publish ID into heartbeat.json. Back on TOPCTRL, Check UE Synchronization compares that recent heartbeat with Last Published Manifest. This let me tell whether Unreal was showing the sky I had just baked. I could then adjust the camera or shutter entirely in Unreal."
             },
             {
               "type": "heading",
@@ -643,7 +755,7 @@ window.PORTFOLIO = {
             },
             {
               "type": "paragraph",
-              "text": "I built a floating editor panel so I could sync a Houdini sky, point the camera and play the exposure from the same window. The Python bridge reads the completed publish manifest, imports the four textures, and assigns them to the dome material. I kept the editable stars in Houdini. After sync, I could change the observer, the shutter or the camera in Unreal without rebaking the sky."
+              "text": "Once the sky was in the level, I used the same floating editor panel to aim the camera, set how much sky rotation the shutter accumulated, and send the shot to Movie Render Queue. The tabs below show the controls I used."
             },
             {
               "type": "image",
