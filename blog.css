@@ -136,8 +136,6 @@
   font-size: 56px; font-weight: 700; font-variation-settings: 'wdth' 110;
   line-height: 1.12; letter-spacing: 0; margin: 26px 0 28px; overflow-wrap: anywhere;
 }
-.journal-article-heading:has(>.vfx-software) h1 { margin-bottom: 12px; }
-.journal-article-heading>.vfx-software { margin-bottom: 21px; }
 .journal-byline { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 29px; border-bottom: 1px solid var(--line); font-size: 11px; }
 .journal-byline>span:first-child { display: inline-flex; align-items: center; gap: 9px; flex-shrink: 0; white-space: nowrap; }
 .journal-byline .brand-dot { width: 4px; height: 4px; }
