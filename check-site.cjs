@@ -116,6 +116,13 @@ for (const post of data.posts) {
     for (const block of blocks) {
       assert.ok(['image', 'video', 'youtube', 'heading', 'paragraph', 'list', 'table', 'code'].includes(block.type), `Unsupported content block: ${block.type}`);
       if (block.type === 'image') {
+        const pending = [...(block.networks || [])];
+        for (const network of pending) {
+          assert.ok(network.label?.trim() && network.alt?.trim(), 'Network disclosures need a label and image alt text');
+          assert.ok(network.width > 0 && network.height > 0, 'Network images need dimensions');
+          assert.ok(fs.existsSync(path.join(root, 'assets/images', network.image)), `Missing network image: ${network.image}`);
+          pending.push(...(network.networks || []));
+        }
         assert.ok(fs.existsSync(path.join(root, 'assets/images', block.image)), `Missing article image: ${block.image}`);
         assert.ok(block.alt?.trim(), 'Article images need descriptive alt text');
       }

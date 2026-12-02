@@ -296,6 +296,16 @@
     }).join('');
   }
 
+  function journalNetworkDetails(networks, group) {
+    if (!networks?.length) return '';
+    const entries = networks.map(network => {
+      const image = asset(network.image);
+      const children = journalNetworkDetails(network.networks, group + '-' + network.image.replace(/[^a-z0-9]/gi, '-'));
+      return `<details class="journal-network" name="${escape(group)}"><summary>${escape(network.label)}</summary><div class="journal-network-content"><a class="journal-image-link" href="${image}" target="_blank" rel="noopener noreferrer" aria-label="${escape('Open full-size image: ' + network.alt)}"><img src="${image}" width="${network.width}" height="${network.height}" alt="${escape(network.alt)}" loading="lazy" decoding="async" /></a>${network.caption ? `<p>${escape(network.caption)}</p>` : ''}${children}</div></details>`;
+    });
+    return `<div class="journal-network-details">${entries.join('')}</div>`;
+  }
+
   function journalBlock(block, index) {
     if (block.type === 'mediaRow') return `<div class="journal-media-row">${(block.items || []).map((item, itemIndex) => journalBlock(item, `${index}-${itemIndex}`)).join('')}</div>`;
     if (block.type === 'code') {
@@ -308,6 +318,7 @@
     if (!['image', 'video', 'youtube'].includes(block.type)) return '';
     if (block.type === 'youtube' && !/^[A-Za-z0-9_-]{11}$/.test(block.videoId)) return '';
     const captionId = `journal-media-${index}`;
+    if (block.disclosure) return journalNetworkDetails([{ ...block, label: block.disclosure }], captionId);
     const hasCaption = block.caption || block.credit || block.sourceUrl;
     const caption = hasCaption ? `<figcaption id="${captionId}">${block.caption ? `<span>${journalInline(block.caption)}</span>` : ''}${block.credit ? `<span class="journal-credit">${escape(block.credit)}</span>` : ''}${block.sourceUrl ? `<a href="${escape(block.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escape(block.sourceLabel || 'View original source')} ${arrow}</a>` : ''}</figcaption>` : '';
     const media = block.type === 'youtube'
@@ -315,7 +326,7 @@
       : block.type === 'video'
       ? `<video controls playsinline preload="metadata" poster="${asset(block.poster)}" width="${block.width || 1920}" height="${block.height || 1080}" style="aspect-ratio: ${block.width || 1920} / ${block.height || 1080}" aria-label="${escape(block.title)}"${hasCaption ? ` aria-describedby="${captionId}"` : ''}><source src="${escape(block.src)}" type="video/mp4" /><a href="${escape(block.src)}">Open video</a></video>`
       : `<a class="journal-image-link" href="${asset(block.image)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(`Open full-size image: ${block.alt}`)}" title="Open full-size image"><img src="${asset(block.image)}" alt="${escape(block.alt)}" width="${block.width || 1600}" height="${block.height || 900}" loading="lazy" decoding="async" /></a>`;
-    return `<figure class="journal-figure${block.size === 'wide' ? ' journal-figure-wide' : ''}">${media}${caption}</figure>`;
+    return `<figure class="journal-figure${block.size === 'wide' ? ' journal-figure-wide' : ''}">${media}${caption}${journalNetworkDetails(block.networks, captionId)}</figure>`;
   }
 
   function articlePage(post, entry) {

@@ -1482,6 +1482,25 @@ window.PORTFOLIO = {
               "size": "wide"
             },
             {
+              "type": "image",
+              "image": "blog/petal-dissolve/geo/geo-overview.webp",
+              "width": 1754,
+              "height": 926,
+              "alt": "Houdini object view of David, arranged in six colored groups for inputs, erosion, falling plaster, petals and wind, shot assembly, and look development.",
+              "caption": "I split the shot where the data changes hands. The arrival mask feeds the plaster shell, the falling pieces feed the emitters, and the petals carry that motion into the wind.",
+              "size": "wide"
+            },
+            {
+              "type": "video",
+              "src": "/assets/videos/blog/petal-dissolve/david-layer-breakdown-60fps.mp4",
+              "poster": "blog/petal-dissolve/david-layer-breakdown-60fps.webp",
+              "width": 1152,
+              "height": 736,
+              "title": "David breakdown from the intact plaster to the last petal",
+              "caption": "I brought in the ground and lights around the intact cast, then moved closer to the brow as the erosion reached it. Watch the gap open beneath the falling piece. When the camera pulls back, the wind lines appear on their own before the petals return to the same field.",
+              "size": "wide"
+            },
+            {
               "type": "heading",
               "text": "The moment the plaster lets go"
             },
@@ -1601,7 +1620,7 @@ window.PORTFOLIO = {
             },
             {
               "type": "paragraph",
-              "text": "The cast’s mask tells a petal when to leave. Once it is airborne I use a second mask to wear it away from one side. For the last second of its life, I take the wind direction (1, 0.3, 0) in world space and rotate it back into the petal’s local space with its inverse orientation. I project the mesh’s rest positions onto that axis and normalize the range from zero to one. As the petal tumbles, the wipe keeps traveling in the wind direction."
+              "text": "The cast’s mask tells a petal when to leave the plaster. Once the petal is airborne, I want its trailing edge to disappear first and the far tip to hold its red for a moment longer. I used the particle’s age to move a soft edge across the surface. That leaves a thin, readable silhouette even near the end of its life."
             },
             {
               "type": "image",
@@ -1609,11 +1628,48 @@ window.PORTFOLIO = {
               "width": 1600,
               "height": 840,
               "alt": "Opacity heatmaps for the same rotating petal at frames 47, 58 and 68. Yellow areas remain opaque and blue areas are transparent.",
-              "caption": "Particle 1688 from the final shot, using its cached orientation, fade direction and age at each frame. Yellow survives in the render, blue disappears and the green band is the soft edge. By frame 68 only a sliver on the right still contributes."
+              "caption": "The same petal, ID 1688, at frames 47, 58 and 68. Its wipe is 3%, 49% and 90% through its travel. At frame 58 the blue side has disappeared, the yellow side is still opaque, and only the narrow green band is partially transparent."
             },
             {
               "type": "paragraph",
-              "text": "In MaterialX I slide a smoothstep threshold along that projected coordinate. The transition is 0.16 of the petal’s projected width, and the threshold travels to 1.16 so the last tip clears completely. Lifetimes range from 0.8 to 2.1 seconds. A petal that lives less than a second uses its whole life for the wipe."
+              "text": "In Houdini, the petal_scale_and_fade point wrangle records the time left after the particle cache. My Python export reads age, life and orient from those points each frame. I give each petal its own fade_progress on the USD point instancer. A petal with a 1.85-second life starts fading at 0.85 seconds. A petal that lives only 0.8 seconds uses its whole life for the wipe."
+            },
+            {
+              "type": "code",
+              "label": "Houdini · remaining life in VEX",
+              "code": "f@remaining_life = max(0.0, f@life - f@age);"
+            },
+            {
+              "type": "code",
+              "label": "USD export · fade timing in Python / NumPy",
+              "code": "start = np.maximum(lives - 1.0, 0.0)\nwindow = np.minimum(lives, 1.0)\nfade_progress = np.clip(\n    (ages - start) / np.maximum(window, 0.001), 0.0, 1.0\n)"
+            },
+            {
+              "type": "paragraph",
+              "text": "To keep the wipe aimed downwind while the petal tumbles, I chose a fixed world-space direction, (1, 0.3, 0). Each frame I normalize it and use the inverse of orient to turn it into fade_axis in the petal’s local space. I project the petal’s rest vertices onto that axis and store the minimum and inverse span per instance. The bright and dark prototypes both carry their original vertex positions as fade_rest, so their materials can read the same coordinates as the export."
+            },
+            {
+              "type": "paragraph",
+              "text": "Inside GOMMAGE_MATERIALS, MaterialX Geomprop Value nodes read those attributes. Dot Product, Subtract and Multiply give each shading point a coordinate from 0 at the trailing edge to 1 at the far tip. DIRECTIONAL_LIFETIME_OPACITY applies Smoothstep across a band 0.16 wide. OPACITY_COLOR converts that scalar to three equal channels and feeds the opacity input on original_petal_surface."
+            },
+            {
+              "type": "image",
+              "image": "blog/petal-dissolve/petal-fade-materialx.webp",
+              "disclosure": "Open the MaterialX opacity network",
+              "width": 1664,
+              "height": 474,
+              "alt": "Houdini MaterialX opacity branch for the petals. Position and wind direction form a projected coordinate above, remaining lifetime advances the soft edge below, and both feed the surface opacity on the right.",
+              "caption": "Read the two paths from left to right. The upper path finds where a shading point sits along the petal. The lower path moves the wipe with age. They meet at DIRECTIONAL_LIFETIME_OPACITY, just before the surface shader.",
+              "size": "wide"
+            },
+            {
+              "type": "code",
+              "label": "MaterialX · equivalent math for the opacity branch",
+              "code": "projection = dot(fade_rest, fade_axis)\nu = (projection - fade_min) * fade_inverse_range\nfront = 1.16 * fade_progress\nopacity = smoothstep(front - 0.16, front, u)"
+            },
+            {
+              "type": "paragraph",
+              "text": "At frame 58 the soft band runs from about 0.40 to 0.56 along the petal. Points below 0.40 are transparent and those above 0.56 still render solid red. I let the front travel to 1.16 so the back of the band reaches 1.0 and the last tip clears at the end of the particle’s life."
             },
             {
               "type": "heading",
